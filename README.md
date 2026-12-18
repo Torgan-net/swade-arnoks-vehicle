@@ -1,66 +1,51 @@
 # SWADE Arnok's Vehicle
 
-Module Foundry VTT **v14** pour le système **SWADE 6.x** (VF). Il réunit deux anciens modules :
+Pour **Foundry VTT v14** et le système **SWADE 6.x**, en français (terminologie VF). Un seul module pour jouer les véhicules et les poursuites : une fiche véhicule complète, et un panneau qui guide chaque tour de poursuite.
 
-- **Fiche véhicule** (ancien `swade-vehicle`) : fiche alternative des acteurs véhicule (postes, équipage, passagers, jets de manœuvre et de tir, mods à action, Heavy Metal, bouclier, énergie, Dégradations critiques, journal). Fonctionnement détaillé : [docs/vehicule-fonctionnement.md](docs/vehicule-fonctionnement.md).
-- **Poursuites** (ancien `swade-chase`) : panneau de poursuite (bouton « Poursuite » du suivi de combat), actions possibles avec explications, Complications, lecture de la piste de cartes posée avec Complete Card Management.
+## La fiche véhicule
 
-API : [API.md](API.md). Versions : [CHANGELOG.md](CHANGELOG.md).
+Une fiche alternative pour les acteurs de type Véhicule, du skateboard à la station spatiale. Elle sépare deux moments : la **Conception** (on construit le véhicule une fois) et l'**Utilisation** (on joue avec, en combat ou en poursuite). Un cadenas évite les modifications accidentelles.
+
+- **Fiche technique qui se calcule toute seule** : Échelle et Blessures max d'après la Taille, Classe du véhicule et Classe de chaque arme. Chaque valeur calculée peut être forcée, et la fiche indique d'où vient une valeur modifiée par un effet.
+- **Postes et équipage** : pilote, artilleurs, autres postes. On glisse un acteur sur un poste ; les jets (manœuvre, tir, compétence du poste, actions des mods) partent de la fiche, au nom de l'occupant, avec la Maniabilité et le malus de Blessures du véhicule.
+- **Extras sans tracas** : un Extra déposé sur un poste devient une copie propre au véhicule, supprimée quand elle ne sert plus ; un Joker ou un PJ est utilisé tel quel.
+- **Soutiens** : servants, pourvoyeurs, mécano… chacun apporte un bonus au prochain jet du poste (jet de groupe, ou jet de compétence d'un acteur), cumulable jusqu'à +4.
+- **Passagers** : personnages à bord sans poste, groupes d'Extras (« × 12 »), passagers anonymes, contrôle de la capacité. Ils subissent les états du véhicule comme l'équipage.
+- **Accès des joueurs** : les joueurs dont un personnage est à bord voient la fiche automatiquement, en lecture seule.
+- **Blessures, états et épave** : pastilles de Blessures, Distrait et Vulnérable propagés à tout l'équipage, épave au-delà du maximum.
+- **Dégâts guidés** : une carte de chat enchaîne encaissement, application, jet de manœuvre, puis **Perte de contrôle** et **Dégradations critiques** tirées sur vos tables et appliquées en effets actifs, avec un bouton Réparer.
+- **Heavy Metal** : résolution par Classe d'arme contre Classe de cible et type d'ogive, au choix pour tout un combat ou ponctuellement.
+- **Bouclier et énergie** : encaisser, recharger en urgence ou complètement ; gérer l'énergie et la détourner vers les armes, la propulsion ou les boucliers.
+- **Et aussi** : Jeton du Joker distribué aux Jokers à bord, journal daté de tout ce qui arrive au véhicule, cargaison et mods.
+
+Tous les détails : [docs/vehicule-fonctionnement.md](docs/vehicule-fonctionnement.md).
+
+## Les poursuites
+
+Un panneau partagé (bouton « Poursuite » du suivi de combat) : chaque joueur voit ses participants, le MJ voit tout.
+
+- **Les actions possibles, expliquées** : se déplacer, gêner un adversaire, se protéger, actions habituelles, avec la cadence, l'effet, la raison quand une action n'est pas disponible, et la règle en un clic (« ? »).
+- **Le livre appliqué à la lettre** : limites par tour ou par round (Changer de position, Lever le pied, Se dérober…), Fuir à partir de 4 cartes d'écart, Repousser, Éperonner et Aborder seulement sur la même carte.
+- **La piste lue sur la scène** : avec Complete Card Management, le module lit les cartes posées, rattache les jetons, calcule les écarts et la Portée, et déplace les jetons sans les empiler.
+- **Complications au trèfle** : annonce dans le chat avec le modificateur et la conséquence, jet, puis Échec critique et Perte de contrôle appliqués.
+- **Tout type de monture** : à pied, monté ou en chariot, bateau, avion ou vaisseau, véhicule de la fiche (pilote, Vitesse et Dégradations lus automatiquement).
+- **Fin de tour sûre** : avertissement s'il reste des actions ou une Complication non résolue.
+- **Jets natifs SWADE ou SWADE Tools**, au choix.
+
+## Ensemble
+
+La poursuite lit la fiche véhicule : le pilote, la Vitesse maximale avec les Dégradations, le jet de manœuvre avec la Maniabilité et les Blessures. Les Pertes de contrôle d'une poursuite sont tirées et appliquées sur la fiche.
 
 ## Installation
 
 Manifeste : `https://github.com/Torgan-net/swade-arnoks-vehicle/releases/latest/download/module.json`
 
-### Remplacer swade-vehicle et swade-chase
+Modules recommandés : **Complete Card Management** (piste de poursuite) et **SWADE Tools** (lanceur de jets).
 
-1. Dans le monde : **désactiver** `swade-vehicle` et `swade-chase`, activer `swade-arnoks-vehicle`. Ne pas désinstaller les anciens avant d'avoir vérifié la reprise.
-2. Recharger. Au premier lancement, le MJ actif reprend une fois les données des anciens modules (postes, passagers, journal, Dégradations, état des poursuites, fiche choisie, réglages). Une notification résume la reprise et liste les macros du monde qui appellent encore `swade-vehicle` ou `swade-chase`.
-3. Corriger ces macros (voir la correspondance dans [API.md](API.md)).
-4. Les anciens flags restent sur les documents : revenir aux anciens modules reste possible.
+**Vous utilisiez swade-vehicle et swade-chase ?** Désactivez-les dans le monde, activez ce module et rechargez : vos postes, passagers, journaux, poursuites en cours et réglages sont repris automatiquement, une seule fois. Les macros qui appellent encore les anciens modules sont listées pour que vous les corrigiez (correspondance dans [API.md](API.md)). Pensez à essayer sur une copie du monde.
 
-Non repris : les compendiums (documents hors monde).
+## Pour aller plus loin
 
-## Structure
-
-```
-scripts/
-  main.js            point d'entrée : charge les deux parties, migration, hook « swade-arnoks-vehicle.ready »
-  constants.js       identifiant, version, anciens identifiants
-  migration/         reprise des données des anciens modules (rules.js pur, service.js Foundry)
-  vehicule/          fiche véhicule : rules/, services/, integrations/, sheets/, api.js, settings.js
-  poursuite/         poursuites : rules/, services/, integrations/, apps/
-templates/  styles/  lang/
-tests/
-  unit/              manifeste et migration
-  vehicule/          tests de la fiche véhicule (unit/, helpers/)
-  poursuite/         tests des poursuites (unit/, helpers/)
-  tools/             vérifications avant livraison
-docs/                fonctionnement de la fiche, historiques des anciens modules
-```
-
-Règle : une règle de jeu est une fonction pure d'un dossier `rules/`. Les `services/` lisent les documents, appellent les règles et écrivent.
-
-## Développement
-
-Prérequis : Node 18 ou plus (et Python 3 pour la vérification des imports). Aucune dépendance à installer.
-
-```sh
-npm test          # tous les tests Node (faux Foundry)
-npm run check     # syntaxe, gabarits Handlebars, versions concordantes, imports cohérents (scripts/vehicule)
-python3 -I tests/tools/fix-imports.py .   # recalcule les imports nommés de scripts/vehicule après un déplacement de code
-```
-
-Publication : incrémenter la version dans `module.json` et `scripts/constants.js` (et `download`), compléter `CHANGELOG.md`, puis pousser le tag `vX.Y.Z` : le workflow publie `module.json` et `module.zip`.
-
-## Ce que le module écrit
-
-Données propres au module sous `flags.swade-arnoks-vehicle` :
-
-- acteur véhicule : postes, occupants, Classe forcée, options, journal (200 entrées), Dégradations, énergie, bonus de soutien, passagers, droits d'observation accordés ;
-- instances d'Extras créées pour un véhicule : `instanceOf` (modèle), `instanceFor` (véhicule) ;
-- combat : `chase`, `units`, `bumps` (poursuite), `heavyMetal`, `jokerAwards` (véhicule) ;
-- messages : `dmg` (carte de dégâts), `complication` (poursuite).
-
-Écritures système de la fiche véhicule : `system.crew.members` (synchronisé avec les postes), `system.status.*`, `system.wounds.value` (jusqu'à max + 1 : épave), caractéristiques de l'onglet Conception une valeur à la fois, `system.additionalStats.shield`, `ownership` (Observateur pour les joueurs à bord), effets « Dégradations critiques » et « Gestion de l'énergie ». Sur les membres d'équipage : états Distrait, Vulnérable et Secoué marqués par le véhicule, Jetons (Joker à l'initiative). Les écritures de poursuite passent par le MJ actif (socket du module).
-
-Les champs de la fiche n'ont pas d'attribut `name` : la soumission de formulaire n'écrit jamais rien.
+- [API.md](API.md) : appeler le module depuis une macro.
+- [CHANGELOG.md](CHANGELOG.md) : versions.
+- [docs/developpement.md](docs/developpement.md) : structure du code, tests, publication.
