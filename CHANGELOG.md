@@ -1,5 +1,16 @@
 # Journal des versions
 
+## 0.2.0 — 18/12/2026
+
+Intégration de `swade-clash` 0.6.0 (scènes de Clash du Science Fiction Companion), sans changement de règles.
+
+- Code dans `scripts/clash/`, styles dans `styles/clash.css`, tests dans `tests/clash/`. API sous `api.clash` (fiche véhicule à la racine, poursuites sous `api.poursuite`).
+- Le Clash lit la fiche véhicule directement (plus de `swade-vehicle` à installer) et suit le réglage « Lanceur de dés » du module.
+- **Plus de dépendance à socketlib** : les écritures du MJ passent par le socket du module. Nouveau `askGM` (`scripts/poursuite/services/socket.js`) : appel du MJ actif avec réponse au demandeur (délai de 15 s).
+- Migration (version 2) : flags `swade-clash` (état des combats, cartes de chat : jetons dépensés, remboursements, Tests) recopiés sous `swade-arnoks-vehicle` ; réglages `tokenImage` (monde) et `promptEndTurn` (client) repris. Les mondes déjà migrés en version 1 reprennent leurs données Clash au prochain lancement.
+- Manifeste : `swade-clash` déclaré en conflit (à désactiver) ; Quench recommandé. Lots Quench du Clash : `clash-rules` et `clash-integration`.
+- Historique de l'ancien module : `docs/clash-changelog.md`.
+
 ## 0.1.0 — 18/12/2026
 
 Premier module commun : réunit `swade-vehicle` 0.8.1 (fiche véhicule) et `swade-chase` 0.4.12 (poursuites), sans changement de règles.
@@ -11,4 +22,4 @@ Premier module commun : réunit `swade-vehicle` 0.8.1 (fiche véhicule) et `swad
 - Manifeste : `swade-vehicle` et `swade-chase` déclarés en conflit ; la migration est reportée tant que l'un d'eux est actif.
 - Outillage : `npm run check` et `fix-imports.py` fonctionnent sous Windows (chemins), `fix-imports.py` lit les réexportations et analyse `scripts/vehicule`.
 
-Historique des anciens modules : `docs/vehicule-changelog.md`, `docs/poursuite-changelog.md`.
+Historique des anciens modules : `docs/vehicule-changelog.md`, `docs/poursuite-changelog.md`, `docs/clash-changelog.md`.

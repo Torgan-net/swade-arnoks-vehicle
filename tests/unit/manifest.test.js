@@ -26,5 +26,5 @@ test("manifeste : fichiers déclarés présents", () => {
 });
 
 test("manifeste : anciens modules déclarés en conflit", () => {
-  assert.deepEqual(m.relationships.conflicts.map((c) => c.id).sort(), ["swade-chase", "swade-vehicle"]);
+  assert.deepEqual(m.relationships.conflicts.map((c) => c.id).sort(), ["swade-chase", "swade-clash", "swade-vehicle"]);
 });

@@ -1,5 +1,5 @@
 /**
- * Migration unique des données des anciens modules swade-vehicle et swade-chase vers swade-arnoks-vehicle.
+ * Migration unique des données des anciens modules swade-vehicle, swade-chase et swade-clash vers swade-arnoks-vehicle.
  * Exécutée au hook ready par le MJ actif tant que le réglage monde « migrationVersion » est inférieur à
  * MIGRATION_VERSION. Les anciens flags sont recopiés, jamais effacés : un retour aux anciens modules reste possible.
  *
@@ -10,7 +10,8 @@
 import { LEGACY_IDS, MODULE_ID } from "../constants.js";
 import { CLIENT_SETTING_KEYS, SETTING_KEYS, flagUpdate, migrateSheetClasses, readSettingValue } from "./rules.js";
 
-export const MIGRATION_VERSION = 1;
+/** 2 : ajout de swade-clash (état des Clash dans les combats, cartes de chat). Les reprises sont idempotentes. */
+export const MIGRATION_VERSION = 2;
 
 /** Option de mise à jour : les automatismes du module (journal, équipage) ignorent ces écritures. */
 const OPTIONS = { swvMigration: true, render: false };
@@ -89,7 +90,7 @@ export async function migrateLegacyData({ force = false } = {}) {
 
   const stale = LEGACY_IDS.filter((id) => game.modules.get(id)?.active);
   if (stale.length) {
-    ui.notifications.error(`${MODULE_ID} : désactivez d'abord ${stale.join(" et ")} (réunis dans ce module), puis rechargez. Migration reportée.`, { permanent: true });
+    ui.notifications.error(`${MODULE_ID} : désactivez d'abord ${stale.join(", ")} (réunis dans ce module), puis rechargez. Migration reportée.`, { permanent: true });
     return null;
   }
 
@@ -123,10 +124,10 @@ export async function migrateLegacyData({ force = false } = {}) {
   await game.settings.set(MODULE_ID, "migrationVersion", MIGRATION_VERSION);
   const macros = legacyMacros();
   if (count.documents || count.settings) {
-    ui.notifications.info(`${MODULE_ID} : données de swade-vehicle et swade-chase reprises (${count.documents} document(s), ${count.settings} réglage(s)).`);
+    ui.notifications.info(`${MODULE_ID} : données de swade-vehicle, swade-chase et swade-clash reprises (${count.documents} document(s), ${count.settings} réglage(s)).`);
   }
   if (macros.length) {
-    ui.notifications.warn(`${MODULE_ID} : macros à mettre à jour (ancien identifiant swade-vehicle ou swade-chase) : ${macros.join(", ")}.`, { permanent: true });
+    ui.notifications.warn(`${MODULE_ID} : macros à mettre à jour (ancien identifiant swade-vehicle, swade-chase ou swade-clash) : ${macros.join(", ")}.`, { permanent: true });
   }
   console.log(`${MODULE_ID} | migration v${MIGRATION_VERSION}`, { ...count, macros });
   return { ...count, macros };

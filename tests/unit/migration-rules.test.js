@@ -5,7 +5,7 @@ import {
 } from "../../scripts/migration/rules.js";
 
 const NEW = "swade-arnoks-vehicle";
-const OLD = ["swade-vehicle", "swade-chase"];
+const OLD = ["swade-vehicle", "swade-chase", "swade-clash"];
 
 test("flags : rien à reprendre sans ancien espace de noms", () => {
   assert.equal(mergedFlags({ core: { x: 1 } }, OLD, NEW), null);
@@ -24,7 +24,12 @@ test("flags : swade-vehicle et swade-chase réunis sous le nouvel identifiant", 
   });
 });
 
-test("flags : l'ancienne valeur l'emporte (acteur de jeton non lié dont le delta surcharge la base)", () => {
+test("flags : l'état du Clash (swade-clash) est repris avec les autres", () => {
+  const flags = { "swade-clash": { state: { active: true, pools: { a1: 2 } } }, "swade-chase": { chase: { active: false } } };
+  assert.deepEqual(mergedFlags(flags, OLD, NEW), { state: { active: true, pools: { a1: 2 } }, chase: { active: false } });
+});
+
+test("flags : l\'ancienne valeur l'emporte (acteur de jeton non lié dont le delta surcharge la base)", () => {
   const flags = { "swade-vehicle": { postes: ["delta"], crits: { handling: 1 } }, [NEW]: { postes: ["base"], power: 2 } };
   assert.deepEqual(mergedFlags(flags, OLD, NEW), { postes: ["delta"], crits: { handling: 1 }, power: 2 });
 });
@@ -65,7 +70,8 @@ test("réglages repris : clés anciennes → nouvelles", () => {
     "swade-vehicle.diceRoller": "diceRoller",
     "swade-vehicle.tableOutOfControl": "tableOutOfControl",
     "swade-vehicle.tableCritical": "tableCritical",
-    "swade-chase.launcher": "launcher"
+    "swade-chase.launcher": "launcher",
+    "swade-clash.tokenImage": "tokenImage"
   });
 });
 

@@ -1,6 +1,6 @@
 # SWADE Arnok's Vehicle
 
-Pour **Foundry VTT v14** et le système **SWADE 6.x**, en français (terminologie VF). Un seul module pour jouer les véhicules et les poursuites : une fiche véhicule complète, et un panneau qui guide chaque tour de poursuite.
+Pour **Foundry VTT v14** et le système **SWADE 6.x**, en français (terminologie VF). Un seul module pour jouer les véhicules, les poursuites et les Clash : une fiche véhicule complète, un panneau qui guide chaque tour de poursuite, et un panneau partagé pour les scènes de Clash.
 
 ## La fiche véhicule
 
@@ -32,9 +32,18 @@ Un panneau partagé (bouton « Poursuite » du suivi de combat) : chaque joueur 
 - **Fin de tour sûre** : avertissement s'il reste des actions ou une Complication non résolue.
 - **Jets natifs SWADE ou SWADE Tools**, au choix.
 
+## Les Clash
+
+Scènes de Clash du *Science Fiction Companion* : un panneau partagé (bouton « Clash » du suivi de combat).
+
+- **Clash Tokens par pilote** : gagner des jetons par un jet de manœuvre (selon la carte d'initiative), dépenser Damage, Evade, Escape, Intercept, Objective, Replenish Shields avec les coûts, les actions limitées et les remboursements du livre.
+- **Complications, attaques et Tirs de réaction** : modificateurs de Portée, de Vitesse et de Tir concentré calculés, jets et dégâts lancés depuis le panneau.
+- **Taking Actions** : Soutien (jusqu'à +4) et Test (Distrait ou Vulnérable) pour les personnages et l'équipage nommé.
+- **Fin de tour** : proposition de passer au rang suivant de l'ordre d'action ; le MJ termine le Clash et, s'il le souhaite, le combat.
+
 ## Ensemble
 
-La poursuite lit la fiche véhicule : le pilote, la Vitesse maximale avec les Dégradations, le jet de manœuvre avec la Maniabilité et les Blessures. Les Pertes de contrôle d'une poursuite sont tirées et appliquées sur la fiche.
+Poursuites et Clash lisent la fiche véhicule : le pilote, la Vitesse maximale avec les Dégradations, le jet de manœuvre avec la Maniabilité et les Blessures, les armes, le bouclier. Les Pertes de contrôle d'une poursuite ou d'un Clash sont tirées et appliquées sur la fiche.
 
 ## Installation
 
@@ -42,7 +51,7 @@ Manifeste : `https://github.com/Torgan-net/swade-arnoks-vehicle/releases/latest/
 
 Modules recommandés : **Complete Card Management** (piste de poursuite) et **SWADE Tools** (lanceur de jets).
 
-**Vous utilisiez swade-vehicle et swade-chase ?** Désactivez-les dans le monde, activez ce module et rechargez : vos postes, passagers, journaux, poursuites en cours et réglages sont repris automatiquement, une seule fois. Les macros qui appellent encore les anciens modules sont listées pour que vous les corrigiez (correspondance dans [API.md](API.md)). Pensez à essayer sur une copie du monde.
+**Vous utilisiez swade-vehicle, swade-chase ou swade-clash ?** Désactivez-les dans le monde, activez ce module et rechargez : vos postes, passagers, journaux, poursuites et Clash en cours et réglages sont repris automatiquement, une seule fois. Les macros qui appellent encore les anciens modules sont listées pour que vous les corrigiez (correspondance dans [API.md](API.md)). Pensez à essayer sur une copie du monde.
 
 ## Pour aller plus loin
 

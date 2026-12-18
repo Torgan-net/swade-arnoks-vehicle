@@ -1,11 +1,12 @@
 # API de SWADE Arnok's Vehicle
 
-Module `swade-arnoks-vehicle` 0.1.0. Il réunit les anciens modules `swade-vehicle` (fiche véhicule, API 1) et `swade-chase` (poursuites, API 1).
+Module `swade-arnoks-vehicle` 0.2.0. Il réunit les anciens modules `swade-vehicle` (fiche véhicule, API 1), `swade-chase` (poursuites, API 1) et `swade-clash` (Clash, API 1).
 
 ```js
 const api = game.modules.get("swade-arnoks-vehicle")?.api;   // fiche véhicule : fonctions à la racine
 api.poursuite.open();                                     // poursuites : sous api.poursuite
-// ou, pour une macro chargée au démarrage (les deux parties sont prêtes) :
+api.clash.open();                                         // Clash : sous api.clash
+// ou, pour une macro chargée au démarrage (toutes les parties sont prêtes) :
 Hooks.once("swade-arnoks-vehicle.ready", (api) => { /* … */ });
 ```
 
@@ -15,8 +16,9 @@ Correspondance avec les anciens modules :
 |---|---|
 | `game.modules.get("swade-vehicle").api.X` | `game.modules.get("swade-arnoks-vehicle").api.X` |
 | `game.modules.get("swade-chase").api.X` | `game.modules.get("swade-arnoks-vehicle").api.poursuite.X` |
-| `Hooks.once("swade-vehicle.ready", …)`, `Hooks.once("swade-chase.ready", …)` | `Hooks.once("swade-arnoks-vehicle.ready", …)` |
-| `flags["swade-vehicle"]`, `flags["swade-chase"]` | `flags["swade-arnoks-vehicle"]` (repris par la migration) |
+| `game.modules.get("swade-clash").api.X` | `game.modules.get("swade-arnoks-vehicle").api.clash.X` |
+| `Hooks.once("swade-vehicle.ready", …)`, `Hooks.once("swade-chase.ready", …)`, `Hooks.once("swade-clash.ready", …)` | `Hooks.once("swade-arnoks-vehicle.ready", …)` |
+| `flags["swade-vehicle"]`, `flags["swade-chase"]`, `flags["swade-clash"]` | `flags["swade-arnoks-vehicle"]` (repris par la migration) |
 
 Autres fonctions : `api.migrer({ force: true })` relance la reprise des données des anciens modules (MJ actif ; les anciens flags l'emportent sur les nouveaux, à n'utiliser que juste après l'installation).
 
@@ -175,3 +177,48 @@ Version de l'API : **1** (`api.poursuite.version`).
 - `ChatMessage.flags["swade-arnoks-vehicle"].complication` : état d'une Complication.
 
 Toutes les écritures passent par le MJ actif (socket du module).
+
+# Clash (`api.clash`)
+
+Version de l'API : **1** (`api.clash.version`). Ancien module : `swade-clash` (dernière version autonome 0.6.0).
+
+```js
+const clash = game.modules.get("swade-arnoks-vehicle").api.clash;
+clash.isActive();   // un Clash est-il en cours dans le combat actif ?
+```
+
+## Fonctions
+
+| Fonction | Renvoie |
+|---|---|
+| `open()` | ouvre le panneau du Clash |
+| `getState(combat = game.combat)` | copie de l'état du Clash (voir ci-dessous), ou `null` |
+| `isActive(combat = game.combat)` | `true` si un Clash est en cours dans ce combat |
+| `getPool(pilote, combat = game.combat)` | Clash Tokens d'un pilote (acteur, id ou UUID) |
+| `USES` | usages des jetons : `{ cost, label, limited, refund, roll, text }` par clé (`damage`, `evade`, `escape`, `intercept`, `objective`, `shields`) |
+| `rules` | règles pures (`cardInfo`, `isClub`, `allowsTokenGain`, `attackModifiers`, `concentrateBonus`, `speedPenalty`, …) |
+
+L'API ne propose que des lectures. Toutes les écritures passent par le panneau ou les cartes de chat et sont exécutées par le MJ.
+
+## État (flags du Combat : `flags.swade-arnoks-vehicle.state`)
+
+```js
+{
+  active, ended,
+  rounds,          // 5 ou 10
+  startRound,      // round du combat au démarrage (round de Clash = round - startRound + 1)
+  hazardous,       // Complications à −4
+  objectives,      // texte
+  sides,           // { combatantId: "A" | "B" }
+  pools,           // { pilotActorId: nombre de jetons }
+  gained,          // { combatantId: round de Clash de la dernière tentative de gain }
+  complications,   // { combatantId: { round, status: "pending" | "success" | "failure" | "critfail" } }
+  supports         // [{ beneficiary: actorUuid, from, value }] : Soutiens en attente (liste : les UUID contiennent des points)
+}
+```
+
+## Dépendances
+
+- **Fiche véhicule** (racine de l'API) : pilote, Maniabilité, Vitesse, Blessures, armes, manœuvre, Perte de contrôle, bouclier. Lue exclusivement dans `scripts/clash/integrations/swade-vehicle.js`. Le Clash utilise `fireWeapon(ref, weaponId, { shooter, mods })` et `replenishShields(ref)` de la fiche.
+- **SWADE Tools** (facultatif) : choisi par le réglage « Lanceur de dés » du module. Voir `scripts/clash/integrations/swade-tools.js`.
+- **Socket du module** : écritures exécutées par le MJ actif, avec réponse au demandeur (`askGM`, `scripts/poursuite/services/socket.js`). Plus de dépendance à socketlib.

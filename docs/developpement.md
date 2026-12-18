@@ -6,18 +6,20 @@ Notes techniques du module (structure, tests, publication, données écrites). P
 
 ```
 scripts/
-  main.js            point d'entrée : charge les deux parties, migration, hook « swade-arnoks-vehicle.ready »
+  main.js            point d'entrée : charge les trois parties, migration, hook « swade-arnoks-vehicle.ready »
   constants.js       identifiant, version, anciens identifiants
   migration/         reprise des données des anciens modules (rules.js pur, service.js Foundry)
   vehicule/          fiche véhicule : rules/, services/, integrations/, sheets/, api.js, settings.js
-  poursuite/         poursuites : rules/, services/, integrations/, apps/
+  poursuite/         poursuites : rules/, services/, integrations/, apps/ (socket du module : services/socket.js)
+  clash/             Clash : rules/, services/, integrations/ (adaptateur de la fiche), apps/, api.js, quench-batches.js
 templates/  styles/  lang/
 tests/
   unit/              manifeste et migration
   vehicule/          tests de la fiche véhicule (unit/, helpers/)
   poursuite/         tests des poursuites (unit/, helpers/)
+  clash/             tests du Clash (unit/, helpers/)
   tools/             vérifications avant livraison
-docs/                fonctionnement de la fiche, historiques des anciens modules
+docs/                fonctionnement de la fiche, historiques des anciens modules (vehicule, poursuite, clash)
 ```
 
 Règle : une règle de jeu est une fonction pure d'un dossier `rules/`. Les `services/` lisent les documents, appellent les règles et écrivent.
@@ -40,9 +42,9 @@ Données propres au module sous `flags.swade-arnoks-vehicle` :
 
 - acteur véhicule : postes, occupants, Classe forcée, options, journal (200 entrées), Dégradations, énergie, bonus de soutien, passagers, droits d'observation accordés ;
 - instances d'Extras créées pour un véhicule : `instanceOf` (modèle), `instanceFor` (véhicule) ;
-- combat : `chase`, `units`, `bumps` (poursuite), `heavyMetal`, `jokerAwards` (véhicule) ;
-- messages : `dmg` (carte de dégâts), `complication` (poursuite).
+- combat : `chase`, `units`, `bumps` (poursuite), `heavyMetal`, `jokerAwards` (véhicule), `state` (Clash : jetons, camps, Complications, Soutiens) ;
+- messages : `dmg` (carte de dégâts), `complication` (poursuite), `spend`, `refunded`, `test`, `testApplied`, `applied` (Clash).
 
-Écritures système de la fiche véhicule : `system.crew.members` (synchronisé avec les postes), `system.status.*`, `system.wounds.value` (jusqu'à max + 1 : épave), caractéristiques de l'onglet Conception une valeur à la fois, `system.additionalStats.shield`, `ownership` (Observateur pour les joueurs à bord), effets « Dégradations critiques » et « Gestion de l'énergie ». Sur les membres d'équipage : états Distrait, Vulnérable et Secoué marqués par le véhicule, Jetons (Joker à l'initiative). Les écritures de poursuite passent par le MJ actif (socket du module).
+Écritures système de la fiche véhicule : `system.crew.members` (synchronisé avec les postes), `system.status.*`, `system.wounds.value` (jusqu'à max + 1 : épave), caractéristiques de l'onglet Conception une valeur à la fois, `system.additionalStats.shield`, `ownership` (Observateur pour les joueurs à bord), effets « Dégradations critiques » et « Gestion de l'énergie ». Sur les membres d'équipage : états Distrait, Vulnérable et Secoué marqués par le véhicule, Jetons (Joker à l'initiative). Les écritures de poursuite et de Clash passent par le MJ actif (socket du module ; `askGM` renvoie le résultat au demandeur).
 
 Les champs de la fiche n'ont pas d'attribut `name` : la soumission de formulaire n'écrit jamais rien.

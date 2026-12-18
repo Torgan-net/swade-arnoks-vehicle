@@ -1,0 +1,217 @@
+/* SWADE Clash v0.6.0 — préfixe swc-, classe racine .swade-clash */
+.swade-clash {
+  --swc-accent: #e8862a;
+  --swc-accent-strong: #d0701a;
+  --swc-a: #3b82c4;
+  --swc-b: #c4453b;
+  --swc-ok: #3e9a5c;
+  --swc-warn: #d9922b;
+  --swc-bad: #c4453b;
+  --swc-joker: #8e44ad;
+  --swc-surface: color-mix(in srgb, currentColor 6%, transparent);
+  --swc-surface-2: color-mix(in srgb, currentColor 11%, transparent);
+  --swc-line: color-mix(in srgb, currentColor 18%, transparent);
+  --swc-muted: color-mix(in srgb, currentColor 62%, transparent);
+  font-size: 14px;
+}
+.swade-clash .window-content { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.swade-clash em { opacity: .7; }
+.swade-clash .swc-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--swc-muted); font-weight: 600; }
+.swade-clash .swc-warn { color: var(--swc-bad); font-size: 13px; margin: 0; }
+
+/* Vide */
+.swade-clash .swc-empty { text-align: center; padding: 28px 8px; color: var(--swc-muted); }
+.swade-clash .swc-empty i { font-size: 32px; opacity: .5; }
+.swade-clash .swc-empty p { margin: 8px 0 0; font-size: 15px; }
+
+/* Boutons */
+.swade-clash .swc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: auto; flex: 0 0 auto; height: 34px; padding: 0 14px; margin: 0;
+  font-size: 14px; font-weight: 600; line-height: 1; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--swc-line); background: var(--swc-surface-2); color: inherit;
+  transition: background .12s, border-color .12s, transform .05s;
+}
+.swade-clash .swc-btn:hover:not(:disabled) { border-color: var(--swc-accent); background: color-mix(in srgb, var(--swc-accent) 18%, transparent); }
+.swade-clash .swc-btn:active:not(:disabled) { transform: translateY(1px); }
+.swade-clash .swc-btn:disabled { opacity: .4; cursor: not-allowed; }
+.swade-clash .swc-btn.primary { background: var(--swc-accent); border-color: var(--swc-accent); color: #fff; }
+.swade-clash .swc-btn.primary:hover:not(:disabled) { background: var(--swc-accent-strong); }
+.swade-clash .swc-btn.danger { background: var(--swc-bad); border-color: var(--swc-bad); color: #fff; }
+.swade-clash .swc-btn.ghost { background: transparent; }
+.swade-clash .swc-btn.small { height: 28px; padding: 0 9px; font-size: 12px; border-radius: 6px; }
+.swade-clash .swc-btn.wide { width: 100%; height: 40px; font-size: 15px; }
+.swade-clash .swc-btn.tile { flex-direction: column; height: 64px; padding: 6px 4px; gap: 3px; position: relative; font-size: 12px; }
+.swade-clash .swc-btn.tile i { font-size: 18px; }
+.swade-clash .swc-costpill {
+  font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px;
+  border-radius: 8px; background: var(--swc-accent); color: #fff; text-align: center;
+}
+.swade-clash .swc-btn.tile .swc-costpill { position: absolute; top: 4px; right: 4px; }
+
+/* Bandeau */
+.swade-clash .swc-banner { display: flex; flex-direction: column; gap: 8px; }
+.swade-clash .swc-banner-main { display: flex; align-items: center; gap: 10px; }
+.swade-clash .swc-title { font-size: 20px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.swade-clash .swc-roundtxt { font-size: 15px; color: var(--swc-muted); }
+.swade-clash .swc-roundtxt strong { color: var(--swc-accent); font-size: 18px; }
+.swade-clash .swc-banner-main .swc-btn { margin-left: auto; }
+.swade-clash .swc-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px; background: var(--swc-bad); color: #fff; }
+.swade-clash .swc-pips { display: flex; gap: 4px; }
+.swade-clash .swc-pip { flex: 1; height: 6px; border-radius: 3px; background: var(--swc-surface-2); }
+.swade-clash .swc-pip.on { background: color-mix(in srgb, var(--swc-accent) 55%, transparent); }
+.swade-clash .swc-pip.now { background: var(--swc-accent); }
+.swade-clash .swc-objectives { font-size: 13px; padding: 8px 10px; border-radius: 8px; background: var(--swc-surface); }
+.swade-clash .swc-objectives i { color: var(--swc-accent); margin-right: 4px; }
+
+/* Cartes d'action */
+.swade-clash .swc-card {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 34px; height: 44px; border-radius: 5px; font-weight: 800; font-size: 14px;
+  background: #fbf8f1; color: #1f1f1f; border: 1px solid #b9b2a3; box-shadow: 0 1px 2px rgba(0,0,0,.25);
+}
+.swade-clash .swc-card.red { color: #c0392b; }
+.swade-clash .swc-card.joker { background: var(--swc-joker); color: #fff; border-color: var(--swc-joker); }
+.swade-clash .swc-card.none { opacity: .35; }
+.swade-clash .swc-card.big { width: 54px; height: 74px; font-size: 22px; border-radius: 7px; }
+
+/* Camps */
+.swade-clash .swc-side { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 8px; color: #fff; }
+.swade-clash .swc-side.side-A { background: var(--swc-a); }
+.swade-clash .swc-side.side-B { background: var(--swc-b); }
+
+/* Tour en cours */
+.swade-clash .swc-focus {
+  display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 12px;
+  background: var(--swc-surface); border: 2px solid var(--swc-accent);
+}
+.swade-clash .swc-focus.empty { border-style: dashed; border-color: var(--swc-line); color: var(--swc-muted); text-align: center; }
+.swade-clash .swc-focus.empty p { margin: 6px 0; }
+.swade-clash .swc-focus-head { display: flex; align-items: center; gap: 12px; }
+.swade-clash .swc-focus-token { width: 72px; height: 72px; object-fit: contain; border: none; cursor: pointer; flex: 0 0 72px; }
+.swade-clash .swc-focus-names { min-width: 0; flex: 1; }
+.swade-clash .swc-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--swc-accent); font-weight: 700; }
+.swade-clash .swc-focus .swc-vname { font-size: 20px; font-weight: 800; line-height: 1.2; }
+.swade-clash .swc-focus .swc-pname { font-size: 14px; color: var(--swc-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+/* Pools */
+.swade-clash .swc-pool { display: flex; align-items: center; gap: 8px; }
+.swade-clash .swc-coins { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+.swade-clash .swc-pool img { border: none; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
+.swade-clash .swc-pool.big img { width: 38px; height: 38px; }
+.swade-clash .swc-pool.small img { width: 26px; height: 26px; }
+.swade-clash .swc-zero { font-size: 12px; color: var(--swc-muted); font-style: italic; }
+.swade-clash .swc-count { font-weight: 800; font-size: 16px; }
+.swade-clash .swc-focus-pool { padding: 8px 10px; border-radius: 8px; background: var(--swc-surface-2); }
+.swade-clash .swc-adj { display: inline-flex; gap: 3px; margin-left: auto; }
+.swade-clash .swc-adj button { width: 26px; height: 26px; padding: 0; margin: 0; font-size: 16px; line-height: 1; border-radius: 6px; flex: 0 0 auto; }
+
+/* Étapes */
+.swade-clash .swc-steps { display: flex; flex-direction: column; gap: 8px; }
+.swade-clash .swc-step {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px;
+  background: var(--swc-surface-2); border-left: 4px solid var(--swc-line);
+}
+.swade-clash .swc-step > i { font-size: 18px; width: 22px; text-align: center; }
+.swade-clash .swc-step-body { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.swade-clash .swc-step-body strong { font-size: 14px; }
+.swade-clash .swc-step-body span { font-size: 13px; color: var(--swc-muted); }
+.swade-clash .swc-step-action { flex: 0 0 auto; }
+.swade-clash .swc-step.go { border-left-color: var(--swc-accent); }
+.swade-clash .swc-step.go > i { color: var(--swc-accent); }
+.swade-clash .swc-step.warn { border-left-color: var(--swc-warn); }
+.swade-clash .swc-step.warn > i { color: var(--swc-warn); }
+.swade-clash .swc-step.ok { border-left-color: var(--swc-ok); }
+.swade-clash .swc-step.ok > i { color: var(--swc-ok); }
+.swade-clash .swc-step.bad { border-left-color: var(--swc-bad); }
+.swade-clash .swc-step.bad > i { color: var(--swc-bad); }
+.swade-clash .swc-wait { font-size: 12px; font-style: italic; color: var(--swc-muted); }
+
+.swade-clash .swc-limited { display: flex; flex-direction: column; gap: 6px; }
+.swade-clash .swc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+/* Ordre d'initiative */
+.swade-clash .swc-order { display: flex; flex-direction: column; gap: 6px; }
+.swade-clash .swc-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.swade-clash .swc-row {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px;
+  background: var(--swc-surface); border: 1px solid var(--swc-line); border-left-width: 4px;
+}
+.swade-clash .swc-row.side-A { border-left-color: var(--swc-a); }
+.swade-clash .swc-row.side-B { border-left-color: var(--swc-b); }
+.swade-clash .swc-row.turn { background: color-mix(in srgb, var(--swc-accent) 14%, transparent); border-color: var(--swc-accent); }
+.swade-clash .swc-token { width: 42px; height: 42px; object-fit: contain; border: none; cursor: pointer; flex: 0 0 42px; }
+.swade-clash .swc-names { flex: 1; min-width: 0; }
+.swade-clash .swc-names .swc-vname { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.swade-clash .swc-names .swc-pname { font-size: 12px; color: var(--swc-muted); }
+.swade-clash .swc-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.swade-clash .swc-free { display: flex; gap: 4px; }
+.swade-clash .swc-npc { font-size: 11px; font-weight: 700; color: var(--swc-muted); padding: 2px 8px; border: 1px solid var(--swc-line); border-radius: 8px; }
+.swade-clash .swc-mini.warn { color: var(--swc-warn); font-size: 12px; }
+.swade-clash .swc-help { margin: 2px 0 0; font-size: 12px; color: var(--swc-muted); }
+
+/* Mise en place */
+.swade-clash .swc-setup { display: flex; flex-direction: column; gap: 14px; }
+.swade-clash .swc-howto { margin: 0; padding: 10px 10px 10px 30px; border-radius: 8px; background: var(--swc-surface); font-size: 13px; }
+.swade-clash .swc-howto li { margin: 2px 0; }
+.swade-clash .swc-field { display: flex; flex-direction: column; gap: 6px; }
+.swade-clash .swc-field textarea { font-size: 14px; border-radius: 6px; resize: vertical; }
+.swade-clash .swc-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.swade-clash .swc-seg label { cursor: pointer; }
+.swade-clash .swc-seg input { display: none; }
+.swade-clash .swc-seg span {
+  display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px;
+  border: 2px solid var(--swc-line); background: var(--swc-surface); font-weight: 700; font-size: 15px;
+}
+.swade-clash .swc-seg small { font-weight: 400; font-size: 12px; color: var(--swc-muted); }
+.swade-clash .swc-seg input:checked + span { border-color: var(--swc-accent); background: color-mix(in srgb, var(--swc-accent) 14%, transparent); }
+.swade-clash .swc-check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.swade-clash .swc-check small { color: var(--swc-muted); }
+.swade-clash .swc-setup-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.swade-clash .swc-setup-row { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; background: var(--swc-surface); }
+.swade-clash .swc-setup-row img { width: 40px; height: 40px; border: none; object-fit: contain; }
+.swade-clash .swc-setup-row select { width: auto; flex: 0 0 auto; font-size: 13px; }
+
+/* Messages de chat */
+.swc-card h3 { margin: 0 0 4px; font-size: 14px; }
+.swc-card p { margin: 0 0 4px; }
+.swc-card .swc-cost { color: #c0392b; font-size: 12px; }
+.swc-card .swc-muted { opacity: .7; font-size: 12px; }
+.swc-card .swc-buttons { display: flex; flex-direction: column; gap: 4px; }
+.swc-card .swc-buttons button { font-weight: 600; }
+.swc-open { width: auto; flex: 0 0 auto; font-size: 12px; margin: 2px 4px; }
+
+/* Tirer sur… */
+.swade-clash .swc-attack { display: flex; flex-direction: column; gap: 6px; }
+.swade-clash .swc-targets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.swade-clash .swc-targets li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; background: var(--swc-surface-2); }
+.swade-clash .swc-targets img { width: 36px; height: 36px; border: none; object-fit: contain; flex: 0 0 36px; }
+.swade-clash .swc-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.swade-clash .swc-chip { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 10px; background: var(--swc-surface-2); border: 1px solid var(--swc-line); white-space: nowrap; }
+.swade-clash .swc-chip.good { border-color: var(--swc-ok); color: var(--swc-ok); }
+.swade-clash .swc-chip.bad { border-color: var(--swc-bad); color: var(--swc-bad); }
+.swade-clash .swc-chip.info { color: var(--swc-muted); }
+.swade-clash .swc-total { font-size: 18px; font-weight: 800; min-width: 38px; text-align: right; }
+.swade-clash .swc-total.bad { color: var(--swc-bad); }
+
+/* v0.3 : outils MJ, dialogues */
+.swade-clash .swc-gmtools { margin-left: auto; display: inline-flex; gap: 6px; }
+.swade-clash .swc-banner-main .swc-gmtools .swc-btn { margin-left: 0; }
+.swade-clash .swc-free { flex-wrap: wrap; justify-content: flex-end; }
+.swc-dialog { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.swc-dialog .swc-dl { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.swc-dialog .swc-dl ul { margin: 0; padding-left: 18px; font-weight: 400; }
+.swc-dialog fieldset { display: flex; flex-direction: column; gap: 4px; }
+.swc-dialog small, .swc-dialog .swc-dhelp { opacity: .7; font-size: 12px; }
+
+/* v0.4 : pied du panneau, véhicules hors de combat, note dans la fenêtre de SWADE Tools */
+.swade-clash .swc-footer { font-size: 11px; color: var(--swc-muted); text-align: right; padding-top: 4px; border-top: 1px solid var(--swc-line); }
+.swade-clash .swc-row.defeated { opacity: .45; }
+.swc-st-note { margin: 2px 0 6px; font-size: 11px; opacity: .75; }
+
+/* v0.5 : actions de l'équipage nommé et des personnages */
+.swade-clash .swc-crew { display: flex; flex-direction: column; gap: 6px; }
+.swade-clash .swc-crewbtns { display: flex; flex-wrap: wrap; gap: 6px; }
+.swade-clash .swc-crewbtns .swc-btn { flex: 1 1 auto; }
+.swade-clash .swc-crewbtns .endturn { border-color: var(--swc-accent); }
+.swade-clash .swc-chip[data-action] { cursor: pointer; }

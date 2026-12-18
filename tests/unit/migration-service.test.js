@@ -30,7 +30,7 @@ const world = (docs) => Object.assign(docs, {
   documentClass: { async updateDocuments(list, options) { for (const up of list) await docs.find((x) => x.id === up._id).update(up, options); } }
 });
 
-let actor, item, effect, combat, message, synth, token;
+let actor, item, effect, combat, message, clashMessage, synth, token;
 
 beforeEach(() => {
   notes.length = 0;
@@ -44,8 +44,9 @@ beforeEach(() => {
     { effects: [effect], items: [item] });
   synth = doc("v2", { "swade-vehicle": { postes: ["delta"] }, [NEW]: { postes: ["base"] } }, { effects: [], items: [] });
   token = doc("t1", {}, { actorLink: false, actor: synth });
-  combat = doc("c1", { "swade-chase": { chase: { active: true } }, "swade-vehicle": { heavyMetal: true } }, { combatants: [doc("cb1", {})] });
+  combat = doc("c1", { "swade-chase": { chase: { active: true } }, "swade-vehicle": { heavyMetal: true }, "swade-clash": { state: { active: true, rounds: 5 } } }, { combatants: [doc("cb1", {})] });
   message = doc("m1", { "swade-chase": { complication: { kind: "control" } } });
+  clashMessage = doc("m2", { "swade-clash": { spend: { kind: "damage" }, refunded: true } });
 
   globalThis.ui = { notifications: { info: (m) => notes.push(["info", m]), warn: (m) => notes.push(["warn", m]), error: (m) => notes.push(["error", m]) } };
   globalThis.game = {
@@ -55,13 +56,13 @@ beforeEach(() => {
     items: world([]),
     scenes: [Object.assign(doc("s1"), { tokens: [token] })],
     combats: world([combat]),
-    messages: world([message]),
+    messages: world([message, clashMessage]),
     macros: [{ name: "Ouvrir poursuite", command: 'game.modules.get("swade-chase").api.open()' }, { name: "Autre", command: "1" }],
     settings: {
       register() {},
       get: (ns, k) => settings.get(`${ns}.${k}`),
       async set(ns, k, v) { settings.set(`${ns}.${k}`, v); },
-      storage: new Map([["world", [{ key: "swade-vehicle.diceRoller", value: '"swade-tools"' }, { key: "swade-chase.launcher", value: "native" }]]])
+      storage: new Map([["world", [{ key: "swade-vehicle.diceRoller", value: '"swade-tools"' }, { key: "swade-chase.launcher", value: "native" }, { key: "swade-clash.tokenImage", value: '"icons/svg/skull.svg"' }]]])
     }
   };
 });
@@ -76,7 +77,9 @@ test("migration : flags, fiche choisie, réglages et version enregistrée", asyn
   assert.deepEqual(effect.flags[NEW], { vehicle: "Actor.v1" });
   assert.deepEqual(item.flags[NEW], { classe: "lourde" });
   assert.deepEqual(synth.flags[NEW], { postes: ["delta"] }, "le delta du jeton non lié l'emporte");
-  assert.deepEqual(combat.flags[NEW], { chase: { active: true }, heavyMetal: true });
+  assert.deepEqual(combat.flags[NEW], { chase: { active: true }, heavyMetal: true, state: { active: true, rounds: 5 } });
+  assert.deepEqual(clashMessage.flags[NEW], { spend: { kind: "damage" }, refunded: true });
+  assert.equal(settings.get(`${NEW}.tokenImage`), "icons/svg/skull.svg");
   assert.deepEqual(message.flags[NEW], { complication: { kind: "control" } });
   assert.equal(combat.combatants[0].updates.length, 0, "rien à écrire sans ancien flag");
   assert.equal(settings.get(`${NEW}.diceRoller`), "swade-tools");
@@ -121,10 +124,11 @@ test("migration : un réglage déjà défini sous le nouvel identifiant n'est pa
 });
 
 test("réglage client : autoOpen recopié s'il n'existe pas encore", () => {
-  const store = new Map([["swade-chase.autoOpen", "false"]]);
+  const store = new Map([["swade-chase.autoOpen", "false"], ["swade-clash.promptEndTurn", "false"]]);
   const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
   migrateClientSettings(storage);
   assert.equal(store.get(`${NEW}.autoOpen`), "false");
+  assert.equal(store.get(`${NEW}.promptEndTurn`), "false");
   store.set(`${NEW}.autoOpen`, "true");
   migrateClientSettings(storage);
   assert.equal(store.get(`${NEW}.autoOpen`), "true");

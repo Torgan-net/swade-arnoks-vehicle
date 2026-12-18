@@ -1,5 +1,5 @@
 /**
- * Règles pures de la migration depuis les anciens modules swade-vehicle et swade-chase.
+ * Règles pures de la migration depuis les anciens modules swade-vehicle, swade-chase et swade-clash.
  * Aucune référence à game, foundry, ui, CONFIG ni Hooks : testées en Node.
  */
 
@@ -8,11 +8,12 @@ export const SETTING_KEYS = Object.freeze({
   "swade-vehicle.diceRoller": "diceRoller",
   "swade-vehicle.tableOutOfControl": "tableOutOfControl",
   "swade-vehicle.tableCritical": "tableCritical",
-  "swade-chase.launcher": "launcher"
+  "swade-chase.launcher": "launcher",
+  "swade-clash.tokenImage": "tokenImage"
 });
 
 /** Réglages client (localStorage) repris de la même façon. */
-export const CLIENT_SETTING_KEYS = Object.freeze({ "swade-chase.autoOpen": "autoOpen" });
+export const CLIENT_SETTING_KEYS = Object.freeze({ "swade-chase.autoOpen": "autoOpen", "swade-clash.promptEndTurn": "promptEndTurn" });
 
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const clone = (v) => (v === undefined ? v : JSON.parse(JSON.stringify(v)));
