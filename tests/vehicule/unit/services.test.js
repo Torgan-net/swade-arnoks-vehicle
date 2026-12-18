@@ -39,7 +39,7 @@ test("Dégradation de guidage cumulée : Maniabilité −4 au plus, effet actif 
   const { v } = ship();
   rolls.push(3, 3, 3, 3, 3);
   for (let i = 0; i < 5; i++) await S.applyCritical(v);
-  assert.equal(v.getFlag("swade-arnoks-vehicule", "crits").handling, 4);
+  assert.equal(v.getFlag("swade-arnoks-vehicle", "crits").handling, 4);
   assert.deepEqual(v.effects[0].changes, [{ key: "system.handling", type: "add", value: "-4" }]);
 });
 
@@ -47,7 +47,7 @@ test("Dégradation de propulsion cumulée : Vitesse 60 % au moins", async () => 
   const { v } = ship();
   rolls.push(4, 5, 4, 5, 4);
   for (let i = 0; i < 5; i++) await S.applyCritical(v);
-  assert.equal(v.getFlag("swade-arnoks-vehicule", "crits").speed, 4);
+  assert.equal(v.getFlag("swade-arnoks-vehicle", "crits").speed, 4);
   assert.deepEqual(v.effects[0].changes, [{ key: "system.topspeed.value", type: "multiply", value: "0.6" }]);
 });
 
@@ -56,8 +56,8 @@ test("Arme détruite (11), puis châssis quand il n'y a plus d'arme", async () =
   rolls.push(11, 11);
   await S.applyCritical(v);
   await S.applyCritical(v);
-  assert.deepEqual(v.getFlag("swade-arnoks-vehicule", "crits").destroyed, ["w1"]);
-  assert.match(v.getFlag("swade-arnoks-vehicule", "journal").at(-1).text, /châssis/);
+  assert.deepEqual(v.getFlag("swade-arnoks-vehicle", "crits").destroyed, ["w1"]);
+  assert.match(v.getFlag("swade-arnoks-vehicle", "journal").at(-1).text, /châssis/);
 });
 
 test("Équipage (9) en collision : les occupants sont Secoués", async () => {
@@ -156,7 +156,7 @@ test("Soutien sans acteur : jet de groupe, bonus rangé sous le soutien", async 
   await groupRoll(v, "p1", "s1");
   rolls.push(5, 1);               // d6 = 5, dé Joker = 1 → Réussite
   await groupRoll(v, "p1", "s2");
-  assert.deepEqual(v.getFlag("swade-arnoks-vehicule", "supportBonus.p1"), { s1: { value: 2, label: "Servants" }, s2: { value: 1, label: "Pourvoyeurs" } });
+  assert.deepEqual(v.getFlag("swade-arnoks-vehicle", "supportBonus.p1"), { s1: { value: 2, label: "Servants" }, s2: { value: 1, label: "Pourvoyeurs" } });
   assert.equal(env.calls.chat.length, 2);
 });
 
@@ -176,9 +176,9 @@ test("Soutien avec acteur : jet de l'acteur, puis carte de résultat à valider"
   const card = env.calls.chat.at(-1);
   assert.match(card.content, /data-swv-support-result="2"/);
   assert.match(card.content, /Tourelle<\/strong> · Shooting/);
-  assert.equal(v.getFlag("swade-arnoks-vehicule", "supportBonus.p1"), undefined);
+  assert.equal(v.getFlag("swade-arnoks-vehicle", "supportBonus.p1"), undefined);
   await applySupportResult(v, "p1", "s1", 1, "Mécano");
-  assert.deepEqual(v.getFlag("swade-arnoks-vehicule", "supportBonus.p1.s1"), { value: 1, label: "Mécano" });
+  assert.deepEqual(v.getFlag("swade-arnoks-vehicle", "supportBonus.p1.s1"), { value: 1, label: "Mécano" });
   foundry.applications.api.DialogV2.prompt = async () => null;
 });
 

@@ -1,6 +1,6 @@
 /**
  * Jets opposés de Manœuvre (Repousser, Éperonner, Aborder) : message de chat interactif.
- *   flags.swade-arnoks-vehicule.complication = { kind: "opposed", action, combatId, attackerId, defenderId,
+ *   flags.swade-arnoks-vehicle.complication = { kind: "opposed", action, combatId, attackerId, defenderId,
  *     attackerName, defenderName, attackerRoll, defenderRoll, suggested, state, result }
  * (même clé de flag que les Complications : un seul système de messages interactifs)
  */

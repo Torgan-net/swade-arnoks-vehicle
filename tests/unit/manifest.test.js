@@ -5,7 +5,7 @@ import { MODULE_ID, VERSION } from "../../scripts/constants.js";
 
 const root = new URL("../../", import.meta.url);
 const m = JSON.parse(readFileSync(new URL("module.json", root), "utf8"));
-const REPO = "https://github.com/Torgan-net/swade-arnoks-vehicule";
+const REPO = "https://github.com/Torgan-net/swade-arnoks-vehicle";
 
 test("manifeste : identifiant et version identiques au code", () => {
   assert.equal(m.id, MODULE_ID);

@@ -21,7 +21,7 @@ before(async () => {
 test("Le module enregistre sa fiche, ses réglages et son API", () => {
   assert.equal(env.calls.sheets.length, 1);
   assert.deepEqual(env.calls.sheets[0][3].types, ["vehicle"]);
-  for (const key of ["diceRoller", "tableOutOfControl", "tableCritical"]) assert.ok(env.calls.settings[`swade-arnoks-vehicule.${key}`], key);
+  for (const key of ["diceRoller", "tableOutOfControl", "tableCritical"]) assert.ok(env.calls.settings[`swade-arnoks-vehicle.${key}`], key);
   assert.equal(api?.version, 1);
 });
 

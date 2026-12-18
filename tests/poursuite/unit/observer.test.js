@@ -14,7 +14,7 @@ before(async () => {
   Hooks.callAll("init");
   Hooks.callAll("ready");
   world = buildDumpWorld(stubs);
-  world.combat.flags = { "swade-arnoks-vehicule": { chase: { active: true, type: "ground", interval: 5 }, units: {} } };
+  world.combat.flags = { "swade-arnoks-vehicle": { chase: { active: true, type: "ground", interval: 5 }, units: {} } };
   for (const c of world.combatants) {
     const lvl = LEVEL[perms[c.id] ?? "NONE"];
     c.actor.testUserPermission = (u, p) => lvl >= LEVEL[p];

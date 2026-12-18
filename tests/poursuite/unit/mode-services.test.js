@@ -12,8 +12,8 @@ before(async () => {
   Hooks.callAll("init");
   Hooks.callAll("ready");
   world = buildDumpWorld(stubs);
-  world.combat.flags = { "swade-arnoks-vehicule": { chase: { active: true, type: "ground", interval: 5 }, units: {} } };
-  game.modules.set("swade-arnoks-vehicule", { id: "swade-arnoks-vehicule", active: true, api: {
+  world.combat.flags = { "swade-arnoks-vehicle": { chase: { active: true, type: "ground", interval: 5 }, units: {} } };
+  game.modules.set("swade-arnoks-vehicle", { id: "swade-arnoks-vehicle", active: true, api: {
     getManeuverSkill: (a) => (a.name === "Goblin" ? { key: "Piloting", label: "Pilotage" } : null)
   } });
   mods = {
@@ -29,7 +29,7 @@ test("par défaut : mode automatique — personnage sans monture à pied", () =>
   assert.equal(u.mode, "foot");
 });
 
-test("véhicule : mode déduit de swade-arnoks-vehicule (Pilotage → avion / vaisseau)", () => {
+test("véhicule : mode déduit de swade-arnoks-vehicle (Pilotage → avion / vaisseau)", () => {
   cb("cG1").actor.type = "vehicle";
   assert.equal(unitOf("cG1").mode, "air");
   cb("cG1").actor.type = "character";

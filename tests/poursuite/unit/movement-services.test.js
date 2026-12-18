@@ -12,7 +12,7 @@ before(async () => {
   Hooks.callAll("init");
   Hooks.callAll("ready");
   world = buildDumpWorld(stubs);
-  world.combat.flags = { "swade-arnoks-vehicule": { chase: { active: true, type: "ground", interval: 5 },
+  world.combat.flags = { "swade-arnoks-vehicle": { chase: { active: true, type: "ground", interval: 5 },
     units: { cKa: { status: "out" } } } };
   mods = {
     move: await import("../../../scripts/poursuite/services/movement.js"),
@@ -76,7 +76,7 @@ test("Lever le pied : recul de 1 ou 2 cartes, sans « avant »", async () => {
 test("Complication échouée sur un cœur : le MJ choisit la direction du Bousculé", async () => {
   // Gobelin sur 2♥ (index 1)
   const gob = world.combatants.find((c) => c.id === "cG3");
-  const msg = await ChatMessage.create({ content: "", flags: { "swade-arnoks-vehicule": { complication: {
+  const msg = await ChatMessage.create({ content: "", flags: { "swade-arnoks-vehicle": { complication: {
     combatId: "combat1", combatantId: "cG3", round: 1, name: "Goblin", actionLabel: "5♣",
     mode: "foot", suit: "hearts", cityStreets: false, rooftops: false, state: "pending" } } } });
   globalThis.__dialogQueue = ["m1"];
@@ -95,32 +95,32 @@ test("Fuir réussi : confirmation du MJ, puis hors poursuite", async () => {
   assert.deepEqual(flee.rolls[0].mods.map((m) => m.value), [-4]);
   globalThis.__dialogQueue = ["success"];
   await mods.handlers.runActionRoll(world.combat, "cJa", "flee", "roll");
-  assert.equal(world.combat.flags["swade-arnoks-vehicule"].units.cJa.status, "out");
+  assert.equal(world.combat.flags["swade-arnoks-vehicle"].units.cJa.status, "out");
   assert.match(stubs.created.find((m) => /s'échappe/.test(m.content)).content, /hors poursuite/);
 });
 
 test("Fuir raté : l'unité reste dans la poursuite", async () => {
-  world.combat.flags["swade-arnoks-vehicule"].units.cJa = { status: "in" };
+  world.combat.flags["swade-arnoks-vehicle"].units.cJa = { status: "in" };
   globalThis.__dialogQueue = ["failure"];
   await mods.handlers.runActionRoll(world.combat, "cJa", "flee", "roll");
-  assert.equal(world.combat.flags["swade-arnoks-vehicule"].units.cJa.status, "in");
+  assert.equal(world.combat.flags["swade-arnoks-vehicle"].units.cJa.status, "in");
 });
 
 test("Lever le pied : compte comme une action ; annulé, rien n'est compté", async () => {
-  world.combat.flags["swade-arnoks-vehicule"].units.cG2 = {};
+  world.combat.flags["swade-arnoks-vehicle"].units.cG2 = {};
   globalThis.__dialogQueue = [null];                     // fenêtre fermée
   await mods.handlers.runActionApply(world.combat, "cG2", "liftFoot", "liftFoot");
-  assert.equal(world.combat.flags["swade-arnoks-vehicule"].units.cG2.turn, undefined);
+  assert.equal(world.combat.flags["swade-arnoks-vehicle"].units.cG2.turn, undefined);
   globalThis.__dialogQueue = ["m-1"];
   await mods.handlers.runActionApply(world.combat, "cG2", "liftFoot", "liftFoot");
-  assert.deepEqual(world.combat.flags["swade-arnoks-vehicule"].units.cG2.turn.standard, ["liftFoot"]);
+  assert.deepEqual(world.combat.flags["swade-arnoks-vehicle"].units.cG2.turn.standard, ["liftFoot"]);
 });
 
 test("déplacement automatique : le jeton ne se pose pas sur un autre jeton", async () => {
   // Elharn vient sur la carte de Merryl / Edrin (7♣) : la place exacte d'Edrin est prise
   const el = world.combatants.find((c) => c.id === "cEl").token;
   Object.assign(el, { x: 3491, y: 1181 });   // même décalage que Janar au-dessus du 4♠
-  world.combat.flags["swade-arnoks-vehicule"].units.cJa = { status: "in" };
+  world.combat.flags["swade-arnoks-vehicle"].units.cJa = { status: "in" };
   const ja = tokenOf("cJa");
   Object.assign(ja, { x: 3817, y: 1120 });   // Janar déjà à la place d'arrivée
   await mods.socket.asGM("moveUnit", { combatId: "combat1", combatantId: "cEl", steps: 1, why: "test" });
@@ -131,16 +131,16 @@ test("déplacement automatique : le jeton ne se pose pas sur un autre jeton", as
 });
 
 test("dépassement de la dernière carte : le MJ peut mettre fin à la poursuite", async () => {
-  world.combat.flags["swade-arnoks-vehicule"].chase.active = true;
-  const before = world.combat.flags["swade-arnoks-vehicule"].chase.active;
+  world.combat.flags["swade-arnoks-vehicle"].chase.active = true;
+  const before = world.combat.flags["swade-arnoks-vehicle"].chase.active;
   assert.equal(before, true);
   globalThis.__confirmAnswer = true;
   await mods.socket.asGM("moveUnit", { combatId: "combat1", combatantId: "cEl", steps: 3, why: "test" });
-  assert.equal(world.combat.flags["swade-arnoks-vehicule"].chase.active, false);
+  assert.equal(world.combat.flags["swade-arnoks-vehicle"].chase.active, false);
   assert.match(globalThis.__lastConfirm.content, /dernière carte/);
-  world.combat.flags["swade-arnoks-vehicule"].chase.active = true;
+  world.combat.flags["swade-arnoks-vehicle"].chase.active = true;
   globalThis.__confirmAnswer = false;
   await mods.socket.asGM("moveUnit", { combatId: "combat1", combatantId: "cEl", steps: 3, why: "test" });
-  assert.equal(world.combat.flags["swade-arnoks-vehicule"].chase.active, true);
+  assert.equal(world.combat.flags["swade-arnoks-vehicle"].chase.active, true);
   assert.match(stubs.created.at(-1).content, /Piste trop courte/);
 });

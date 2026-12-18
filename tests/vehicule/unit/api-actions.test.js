@@ -50,7 +50,7 @@ test("fireWeapon : par défaut l'occupant du poste de l'arme tire, avec ses sout
     { label: "Soutien · Servants", value: 2 },
     { label: "Clash", value: -2 }
   ]);
-  assert.equal(v.getFlag("swade-arnoks-vehicule", "supportBonus.t1"), undefined); // soutien consommé
+  assert.equal(v.getFlag("swade-arnoks-vehicle", "supportBonus.t1"), undefined); // soutien consommé
 });
 
 test("fireWeapon : tireur imposé (acteur ou UUID) ; hors poste, aucun bonus de soutien pris", async () => {
@@ -61,7 +61,7 @@ test("fireWeapon : tireur imposé (acteur ou UUID) ; hors poste, aucun bonus de 
   assert.equal(r.shooter, other);
   assert.equal(r.poste, null);
   assert.deepEqual(other.rolled[0].mods, [{ label: "Laser", value: 1 }]);
-  assert.deepEqual(v.getFlag("swade-arnoks-vehicule", "supportBonus.t1"), { s1: { value: 1, label: "Servants" } });
+  assert.deepEqual(v.getFlag("swade-arnoks-vehicle", "supportBonus.t1"), { s1: { value: 1, label: "Servants" } });
 });
 
 test("fireWeapon : pipeline natif de SWADE quand il existe", async () => {
@@ -90,7 +90,7 @@ test("replenishShields : charges au maximum, journal ; null sans bouclier", asyn
   assert.equal(r.max > 1, true);
   assert.deepEqual(r, { value: r.max, max: r.max });
   assert.equal(v.system.additionalStats.shield.value, r.max);
-  assert.match(v.getFlag("swade-arnoks-vehicule", "journal").at(-1).text, /Bouclier rechargé/);
+  assert.match(v.getFlag("swade-arnoks-vehicle", "journal").at(-1).text, /Bouclier rechargé/);
   assert.equal(await api.replenishShields(ship({ system: { additionalStats: {} } })), null);
 });
 

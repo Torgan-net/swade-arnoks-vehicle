@@ -1,6 +1,6 @@
 /**
  * Complication au début du tour du participant (règle : avant toute action).
- * État : combat.flags.swade-arnoks-vehicule.units.<id>.complication = { round, suit, state, suggested, result }
+ * État : combat.flags.swade-arnoks-vehicle.units.<id>.complication = { round, suit, state, suggested, result }
  * Le panneau de poursuite porte le jet et le résultat ; le chat reçoit l'annonce puis le résultat.
  */
 import { MODULE_ID, MODES } from "../constants.js";

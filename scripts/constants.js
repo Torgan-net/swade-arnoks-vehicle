@@ -1,5 +1,5 @@
-/** Identifiant et version du module SWADE Arnok's Véhicule (fiche véhicule + poursuites). */
-export const MODULE_ID = "swade-arnoks-vehicule";
+/** Identifiant et version du module SWADE Arnok's Vehicle (fiche véhicule + poursuites). */
+export const MODULE_ID = "swade-arnoks-vehicle";
 
 export const VERSION = "0.1.0";
 

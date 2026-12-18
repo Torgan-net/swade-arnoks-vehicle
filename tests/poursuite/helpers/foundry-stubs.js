@@ -59,19 +59,19 @@ export function installFoundryStubs({ gm = true } = {}) {
     _hooks: hooks
   };
 
-  const settings = new Map([["swade-arnoks-vehicule.launcher", "auto"], ["swade-arnoks-vehicule.autoOpen", true]]);
+  const settings = new Map([["swade-arnoks-vehicle.launcher", "auto"], ["swade-arnoks-vehicle.autoOpen", true]]);
   const user = { id: "u1", isGM: gm };
 
   globalThis.game = {
     user,
     users: new Collection([["u1", user]]),
     settings: {
-      register: (m, k, d) => { if (!settings.has(`${m}.${k}`) || m !== "swade-arnoks-vehicule") settings.set(`${m}.${k}`, d.default); },
+      register: (m, k, d) => { if (!settings.has(`${m}.${k}`) || m !== "swade-arnoks-vehicle") settings.set(`${m}.${k}`, d.default); },
       get: (m, k) => { if (!settings.has(`${m}.${k}`)) throw new Error(`setting ${m}.${k} not registered`); return settings.get(`${m}.${k}`); }
     },
     socket: { on: () => {}, emit: () => {} },
     modules: new Collection([
-      ["swade-arnoks-vehicule", { id: "swade-arnoks-vehicule", active: true }],
+      ["swade-arnoks-vehicle", { id: "swade-arnoks-vehicle", active: true }],
       ["complete-card-management", { id: "complete-card-management", active: true }]
     ]),
     cards: new Collection(),

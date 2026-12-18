@@ -62,7 +62,7 @@ test("Acteur non lié (Extra) : copie propre au véhicule, liée, rangée dans l
   assert.equal(copy.name, "Kathol Republic Marine (Far Star)");
   assert.equal(copy.prototypeToken.actorLink, true);
   assert.equal(copy.prototypeToken.name, "Kathol Republic Marine (Far Star)");
-  assert.deepEqual(copy.flags["swade-arnoks-vehicule"], { instanceOf: "Actor.X", instanceFor: "Actor.V" });
+  assert.deepEqual(copy.flags["swade-arnoks-vehicle"], { instanceOf: "Actor.X", instanceFor: "Actor.V" });
   assert.equal(copy.folder, store.folders[0].id);
   assert.equal(store.folders[0].name, "Équipages des véhicules");
 });
@@ -104,11 +104,11 @@ test("Instance d'un autre véhicule déposée : nouvelle instance pour ce véhic
   const b = makeVehicle({ uuid: "Actor.VB", name: "Kestrel" });
   template({ uuid: "Actor.X", name: "Marine", linked: false });
   const instA = await I.crewUuidFor(a, "Actor.X");
-  env.actors[instA].toObject = () => ({ name: "Marine (Far Star)", type: "character", prototypeToken: { actorLink: true }, flags: { "swade-arnoks-vehicule": { instanceOf: "Actor.X", instanceFor: "Actor.VA" } } });
+  env.actors[instA].toObject = () => ({ name: "Marine (Far Star)", type: "character", prototypeToken: { actorLink: true }, flags: { "swade-arnoks-vehicle": { instanceOf: "Actor.X", instanceFor: "Actor.VA" } } });
   const instB = await I.crewUuidFor(b, instA);
   assert.notEqual(instB, instA);
   assert.equal(env.actors[instB].name, "Marine (Kestrel)");
-  assert.deepEqual(env.actors[instB].flags["swade-arnoks-vehicule"], { instanceOf: "Actor.X", instanceFor: "Actor.VB" });
+  assert.deepEqual(env.actors[instB].flags["swade-arnoks-vehicle"], { instanceOf: "Actor.X", instanceFor: "Actor.VB" });
 });
 
 test("Nettoyage : les instances du véhicule qui ne sont plus référencées sont supprimées", async () => {

@@ -13,7 +13,7 @@ before(async () => {
   Hooks.callAll("init");
   Hooks.callAll("ready");
   world = buildDumpWorld(stubs);
-  world.combat.flags = { "swade-arnoks-vehicule": { chase: { active: true, type: "ground", interval: 5 }, units: {} } };
+  world.combat.flags = { "swade-arnoks-vehicle": { chase: { active: true, type: "ground", interval: 5 }, units: {} } };
   mods = {
     chase: await import("../../../scripts/poursuite/services/chase.js"),
     watch: await import("../../../scripts/poursuite/services/damage-watch.js"),
@@ -60,16 +60,16 @@ test("Blessure et Secoué pour le même coup : une seule fenêtre", async () => 
 });
 
 test("unité hors poursuite : pas de Bousculé", async () => {
-  world.combat.flags["swade-arnoks-vehicule"].units.cKa = { status: "out" };
+  world.combat.flags["swade-arnoks-vehicle"].units.cKa = { status: "out" };
   const n = dialogs();
   Hooks.callAll("preUpdateActor", cb("cKa").actor, { system: { wounds: { value: 1 } } }, {}, game.user.id);
   await mods.watch.settled();
   assert.equal(dialogs(), n);
 });
 
-test("véhicule touché : Bousculé + message de jet de contrôle ; Échec → Perte de contrôle (swade-arnoks-vehicule)", async () => {
+test("véhicule touché : Bousculé + message de jet de contrôle ; Échec → Perte de contrôle (swade-arnoks-vehicle)", async () => {
   const calls = [];
-  game.modules.set("swade-arnoks-vehicule", { id: "swade-arnoks-vehicule", active: true, api: {
+  game.modules.set("swade-arnoks-vehicle", { id: "swade-arnoks-vehicle", active: true, api: {
     rollManeuver: async () => ({ total: 6 }),
     applyOutOfControl: async (a) => { calls.push(a.name); return 7; }
   } });
@@ -78,7 +78,7 @@ test("véhicule touché : Bousculé + message de jet de contrôle ; Échec → P
   globalThis.__dialogQueue = ["m1"];
   Hooks.callAll("preUpdateActor", g4.actor, { system: { wounds: { value: 1 } } }, {}, game.user.id);
   await mods.watch.settled();
-  const msg = stubs.created.find((m) => m.flags?.["swade-arnoks-vehicule"]?.complication?.kind === "control");
+  const msg = stubs.created.find((m) => m.flags?.["swade-arnoks-vehicle"]?.complication?.kind === "control");
   assert.ok(msg, "message de jet de contrôle");
   assert.match(msg.content, /Perte de contrôle/);
   await mods.card.resolveComplication({ messageId: msg.id, outcome: "failure" }, game.user);

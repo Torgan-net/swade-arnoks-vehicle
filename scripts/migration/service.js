@@ -1,5 +1,5 @@
 /**
- * Migration unique des données des anciens modules swade-vehicle et swade-chase vers swade-arnoks-vehicule.
+ * Migration unique des données des anciens modules swade-vehicle et swade-chase vers swade-arnoks-vehicle.
  * Exécutée au hook ready par le MJ actif tant que le réglage monde « migrationVersion » est inférieur à
  * MIGRATION_VERSION. Les anciens flags sont recopiés, jamais effacés : un retour aux anciens modules reste possible.
  *

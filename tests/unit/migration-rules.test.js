@@ -4,7 +4,7 @@ import {
   mergedFlags, flagUpdate, migrateSheetClass, migrateSheetClasses, readSettingValue, SETTING_KEYS
 } from "../../scripts/migration/rules.js";
 
-const NEW = "swade-arnoks-vehicule";
+const NEW = "swade-arnoks-vehicle";
 const OLD = ["swade-vehicle", "swade-chase"];
 
 test("flags : rien à reprendre sans ancien espace de noms", () => {

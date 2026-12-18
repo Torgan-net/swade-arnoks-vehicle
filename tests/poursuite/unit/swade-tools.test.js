@@ -46,9 +46,9 @@ test("marquage : seul le prochain message de jet de cet utilisateur reçoit flag
   assert.deepEqual(next.updates, []);
 });
 
-test("jet de véhicule (swade-arnoks-vehicule) avec SWADE Tools : le message de jet est marqué", async () => {
+test("jet de véhicule (swade-arnoks-vehicle) avec SWADE Tools : le message de jet est marqué", async () => {
   game.settings.register("swade-tools", "simpleRolls", { default: false });
-  game.modules.set("swade-arnoks-vehicule", { id: "swade-arnoks-vehicule", active: true, api: {
+  game.modules.set("swade-arnoks-vehicle", { id: "swade-arnoks-vehicle", active: true, api: {
     rollManeuver: async () => { const m = fakeMsg({ id: "veh", rolls: [{}] }); render(m); globalThis.__vehMsg = m; return { total: 5 }; }
   } });
   const bus = world.combatants.find((c) => c.id === "cG1");

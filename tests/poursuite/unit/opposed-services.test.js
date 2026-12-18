@@ -6,15 +6,15 @@ const stubs = installFoundryStubs({ gm: true });
 let world, mods;
 const cb = (id) => world.combatants.find((c) => c.id === id);
 const idx = (id) => mods.chase.computeChaseView(world.combat).units.get(id).loc.index;
-const lastOpposed = () => stubs.created.filter((m) => m.flags?.["swade-arnoks-vehicule"]?.complication?.kind === "opposed").at(-1);
-const unitFlags = (id) => world.combat.flags["swade-arnoks-vehicule"].units[id] ?? {};
+const lastOpposed = () => stubs.created.filter((m) => m.flags?.["swade-arnoks-vehicle"]?.complication?.kind === "opposed").at(-1);
+const unitFlags = (id) => world.combat.flags["swade-arnoks-vehicle"].units[id] ?? {};
 
 before(async () => {
   await import("../../../scripts/poursuite/main.js");
   Hooks.callAll("init");
   Hooks.callAll("ready");
   world = buildDumpWorld(stubs);
-  world.combat.flags = { "swade-arnoks-vehicule": { chase: { active: true, type: "ground", interval: 5 }, units: {} } };
+  world.combat.flags = { "swade-arnoks-vehicle": { chase: { active: true, type: "ground", interval: 5 }, units: {} } };
   // Edrin rejoint les deux gobelins du 9♣ (index 4)
   Object.assign(cb("cEd").token, { x: 2470, y: 1400 });
   mods = {
@@ -30,7 +30,7 @@ test("Repousser : choix de la cible sur la même carte, jet de l'attaquant, mess
   await mods.handlers.runActionRoll(world.combat, "cEd", "push", "roll");
   assert.deepEqual(globalThis.__lastDialog.buttons.map((b) => b.action).sort(), ["t:cG1", "t:cG2"]);
   const msg = lastOpposed();
-  const d = msg.flags["swade-arnoks-vehicule"].complication;
+  const d = msg.flags["swade-arnoks-vehicle"].complication;
   assert.equal(d.action, "push");
   assert.equal(d.defenderId, "cG1");
   assert.deepEqual(d.attackerRoll, { total: 2, isCritfail: false });
@@ -40,7 +40,7 @@ test("Repousser : choix de la cible sur la même carte, jet de l'attaquant, mess
 test("jet du défenseur : résultat comparé et proposé (2 contre 2 → le défenseur l'emporte)", async () => {
   const msg = lastOpposed();
   await mods.opp.rollDefender(msg.id);
-  const d = msg.flags["swade-arnoks-vehicule"].complication;
+  const d = msg.flags["swade-arnoks-vehicle"].complication;
   assert.deepEqual(d.defenderRoll, { total: 2, isCritfail: false });
   assert.equal(d.suggested, "lose");
 });
@@ -52,13 +52,13 @@ test("Prouesse de l'attaquant : défenseur Bousculé (direction au choix de l'at
   await mods.opp.resolveOpposed({ messageId: msg.id, outcome: "raise" }, game.user);
   assert.equal(idx("cG1"), 5);
   assert.equal(cb("cG1").actor.system.fatigue.value, 1);
-  assert.equal(msg.flags["swade-arnoks-vehicule"].complication.state, "resolved");
+  assert.equal(msg.flags["swade-arnoks-vehicle"].complication.state, "resolved");
   assert.match(msg.content, /Bousculé/);
   assert.match(msg.content, /Échec critique/);
 });
 
 test("Échec critique de l'attaquant : la manœuvre se retourne contre lui (il est Bousculé)", async () => {
-  world.combat.flags["swade-arnoks-vehicule"].units.cEd.turn = null;      // nouveau tour pour Edrin
+  world.combat.flags["swade-arnoks-vehicle"].units.cEd.turn = null;      // nouveau tour pour Edrin
   globalThis.__dialogQueue = ["t:cG2"];
   await mods.handlers.runActionRoll(world.combat, "cEd", "push", "roll");
   const msg = lastOpposed();
@@ -70,8 +70,8 @@ test("Échec critique de l'attaquant : la manœuvre se retourne contre lui (il e
 test("Aborder (navires) : victoire → vaisseau abordé, défenseurs En attente ; le commandant ne peut que Changer de position à −4", async () => {
   // Edrin et le gobelin 2 en bateau, sur la même carte
   Object.assign(cb("cEd").token, { x: 2470, y: 1400 });
-  world.combat.flags["swade-arnoks-vehicule"].units.cEd = { mode: "boat" };
-  world.combat.flags["swade-arnoks-vehicule"].units.cG2 = { mode: "boat" };
+  world.combat.flags["swade-arnoks-vehicle"].units.cEd = { mode: "boat" };
+  world.combat.flags["swade-arnoks-vehicle"].units.cG2 = { mode: "boat" };
   await mods.handlers.runActionRoll(world.combat, "cEd", "board", "roll");   // une seule cible : pas de choix
   const msg = lastOpposed();
   await mods.opp.resolveOpposed({ messageId: msg.id, outcome: "win" }, game.user);
@@ -90,8 +90,8 @@ test("commandant abordé : Changer de position réussi avec Prouesse → libér�
 });
 
 test("Éperonner réussi : dégâts mutuels annoncés", async () => {
-  world.combat.flags["swade-arnoks-vehicule"].units.cEd = { mode: "foot" };
-  world.combat.flags["swade-arnoks-vehicule"].units.cG2 = { mode: "foot" };
+  world.combat.flags["swade-arnoks-vehicle"].units.cEd = { mode: "foot" };
+  world.combat.flags["swade-arnoks-vehicle"].units.cG2 = { mode: "foot" };
   Object.assign(cb("cG2").token, { x: 2452, y: 1570 });
   Object.assign(cb("cEd").token, { x: 2470, y: 1400 });
   globalThis.__dialogQueue = ["t:cG2"];
@@ -105,7 +105,7 @@ test("Éperonner réussi : dégâts mutuels annoncés", async () => {
 });
 
 test("Éperonner avec Prouesse, Échelle et Résistance : dés lancés pour chacun", async () => {
-  world.combat.flags["swade-arnoks-vehicule"].units.cEd = { mode: "foot" };
+  world.combat.flags["swade-arnoks-vehicle"].units.cEd = { mode: "foot" };
   cb("cEd").actor.system.stats = { scale: 2, size: 4, toughness: { value: 12 } };
   cb("cG2").actor.system.stats = { scale: 0, size: 0, toughness: { value: 5 } };
   globalThis.__dialogQueue = ["t:cG2"];
@@ -123,8 +123,8 @@ test("Éperonner avec Prouesse, Échelle et Résistance : dés lancés pour chac
 
 test("Bousculer : un même assaillant ne Bouscule une cible qu'une fois par tour", async () => {
   // Edrin et le gobelin 2 sur la même carte, 3 actions prévues
-  world.combat.flags["swade-arnoks-vehicule"].units.cEd = { mode: "foot", turn: { round: world.combat.round, planned: 3, standard: [], free: null } };
-  world.combat.flags["swade-arnoks-vehicule"].units.cG2 = { mode: "foot" };
+  world.combat.flags["swade-arnoks-vehicle"].units.cEd = { mode: "foot", turn: { round: world.combat.round, planned: 3, standard: [], free: null } };
+  world.combat.flags["swade-arnoks-vehicle"].units.cG2 = { mode: "foot" };
   Object.assign(cb("cG2").token, { x: 2452, y: 1570 });
   Object.assign(cb("cEd").token, { x: 2470, y: 1400 });
   globalThis.__dialogQueue = ["t:cG2", "m1"];

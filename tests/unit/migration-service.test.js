@@ -1,7 +1,7 @@
 import test, { beforeEach } from "node:test";
 import assert from "node:assert/strict";
 
-const NEW = "swade-arnoks-vehicule";
+const NEW = "swade-arnoks-vehicle";
 const notes = [];
 let settings;
 

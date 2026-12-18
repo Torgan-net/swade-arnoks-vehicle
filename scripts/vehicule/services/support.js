@@ -8,7 +8,7 @@ import { rollTrait } from "./rolls.js";
  *  - Sans acteur : jet de groupe du module (dé du soutien + dé Joker, le meilleur contre 4).
  *  - Avec acteur : jet de l'acteur par la fenêtre normale (système ou SWADE Tools), où l'on choisit
  *    jet de groupe ou non. Le résultat est ensuite indiqué sur une carte du chat (Prouesse, Réussite…).
- * Les bonus sont rangés dans flags.swade-arnoks-vehicule.supportBonus.<poste>.<soutien> et cumulés (+4 au plus).
+ * Les bonus sont rangés dans flags.swade-arnoks-vehicle.supportBonus.<poste>.<soutien> et cumulés (+4 au plus).
  */
 
 const RESULTS = [

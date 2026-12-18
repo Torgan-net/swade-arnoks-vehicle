@@ -1,9 +1,9 @@
-# CLAUDE.md — SWADE Arnok's Véhicule
+# CLAUDE.md — SWADE Arnok's Vehicle
 
 Module Foundry VTT **v14** pour le système **SWADE 6.x**, qui réunit la fiche véhicule (ancien `swade-vehicle` 0.8.1) et l'aide aux poursuites (ancien `swade-chase` 0.4.12). Usage personnel d'Arnok (Torgan.net).
 
-- Identifiant : `swade-arnoks-vehicule` · titre : SWADE Arnok's Véhicule.
-- Dépôt : `Torgan-net/swade-arnoks-vehicule`. Sources d'origine : `Torgan-net/monde-foundry`, dossier `Macros/V14/modules/swade-vehicle` et `…/swade-chase` (gelés depuis la fusion du 18/12/2026).
+- Identifiant : `swade-arnoks-vehicle` · titre : SWADE Arnok's Vehicle.
+- Dépôt : `Torgan-net/swade-arnoks-vehicle`. Sources d'origine : `Torgan-net/monde-foundry`, dossier `Macros/V14/modules/swade-vehicle` et `…/swade-chase` (gelés depuis la fusion du 18/12/2026).
 - Version courante : voir `module.json` (0.1.0 à la rédaction de ce fichier).
 - **Langue de travail : français, vouvoiement.** Terminologie VF officielle de SWADE.
 - Modules frères : `swade-arnoks-macros` (SAM), `swade-arnok-westmarches` (SAW), `swade-arnok-tweaks`.
@@ -11,12 +11,12 @@ Module Foundry VTT **v14** pour le système **SWADE 6.x**, qui réunit la fiche 
 ## Architecture
 
 - JavaScript natif, **modules ES, aucun build, aucune dépendance npm** (`package.json` ne sert qu'aux tests).
-- `scripts/main.js` : importe `vehicule/main.js` puis `poursuite/main.js`, lance la migration au `ready`, puis le hook `swade-arnoks-vehicule.ready`.
+- `scripts/main.js` : importe `vehicule/main.js` puis `poursuite/main.js`, lance la migration au `ready`, puis le hook `swade-arnoks-vehicle.ready`.
 - `scripts/constants.js` : `MODULE_ID`, `VERSION`, `LEGACY_IDS`. Les `constants.js` des deux parties les réexportent.
 - `scripts/vehicule/` et `scripts/poursuite/` : chacun garde sa structure d'origine (`rules/` pur, `services/` Foundry, `integrations/`, `sheets/` ou `apps/`).
 - `scripts/migration/` : `rules.js` (pur) et `service.js` (reprise unique des flags et réglages des anciens modules).
 - API : la fiche véhicule à la racine de `game.modules.get(MODULE_ID).api` (posée au hook `init`), les poursuites sous `api.poursuite` (ajoutée au hook `ready`). La poursuite appelle la fiche véhicule par `game.modules.get(MODULE_ID).api`.
-- Un seul socket (`module.swade-arnoks-vehicule`), utilisé par la poursuite.
+- Un seul socket (`module.swade-arnoks-vehicle`), utilisé par la poursuite.
 - Interfaces : **DialogV2** et **ApplicationV2** uniquement.
 
 ## Migration (à ne pas casser)

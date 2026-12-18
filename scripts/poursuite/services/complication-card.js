@@ -1,6 +1,6 @@
 /**
  * Complication : message de chat interactif.
- *   flags.swade-arnoks-vehicule.complication = { combatId, combatantId, round, name, actionLabel, mode, suit,
+ *   flags.swade-arnoks-vehicle.complication = { combatId, combatantId, round, name, actionLabel, mode, suit,
  *                                      cityStreets, rooftops, state, suggested, result }
  */
 import { MODULE_ID, MODES } from "../constants.js";

@@ -69,7 +69,7 @@ test("Ajout d'un PJ passager : listé, compté à bord, son joueur voit la fiche
   const v = ship();
   const alice = pc("Actor.A", "Aïko", ["pj1"]);
   await P.addPassenger(v, "Actor.A");
-  assert.deepEqual(v.getFlag("swade-arnoks-vehicule", "passengers"), [{ uuid: "Actor.A", count: 1 }]);
+  assert.deepEqual(v.getFlag("swade-arnoks-vehicle", "passengers"), [{ uuid: "Actor.A", count: 1 }]);
   assert.equal(v.system.crew.optional.value, 1);
   assert.equal(v.ownership.pj1, OBSERVER);
   alice.statuses.add("shaken");
@@ -80,7 +80,7 @@ test("Ajout d'un PJ passager : listé, compté à bord, son joueur voit la fiche
   await P.setPassengerCount(v, "Actor.A", 5);               // un PJ (acteur lié) compte pour 1
   assert.equal(P.getPassengers(v)[0].count, 1);
   await P.removePassenger(v, "Actor.A");
-  assert.deepEqual(v.getFlag("swade-arnoks-vehicule", "passengers"), []);
+  assert.deepEqual(v.getFlag("swade-arnoks-vehicle", "passengers"), []);
   assert.equal(v.system.crew.optional.value, 0);
   assert.equal(v.ownership.pj1, INHERIT);
 });
@@ -88,16 +88,16 @@ test("Ajout d'un PJ passager : listé, compté à bord, son joueur voit la fiche
 test("Un occupant de poste ne peut pas être aussi passager", async () => {
   const v = ship();
   pc("Actor.A", "Aïko", ["pj1"]);
-  await v.setFlag("swade-arnoks-vehicule", "postes", [{ id: "p1", type: "pilote", occupant: "Actor.A" }]);
+  await v.setFlag("swade-arnoks-vehicle", "postes", [{ id: "p1", type: "pilote", occupant: "Actor.A" }]);
   await P.addPassenger(v, "Actor.A");
-  assert.deepEqual(v.getFlag("swade-arnoks-vehicule", "passengers") ?? [], []);
+  assert.deepEqual(v.getFlag("swade-arnoks-vehicle", "passengers") ?? [], []);
   assert.equal(env.calls.notifications.length > 0, true);
 });
 
 test("Les joueurs des occupants de postes voient aussi la fiche", async () => {
   const v = ship();
   pc("Actor.B", "Bo", ["pj1"]);
-  await v.setFlag("swade-arnoks-vehicule", "postes", [{ id: "p1", type: "pilote", occupant: "Actor.B" }]);
+  await v.setFlag("swade-arnoks-vehicle", "postes", [{ id: "p1", type: "pilote", occupant: "Actor.B" }]);
   await P.syncViewers(v);
   assert.equal(v.ownership.pj1, OBSERVER);
 });
@@ -126,6 +126,6 @@ test("États du véhicule : les passagers sont à bord comme l'équipage", async
   pc("Actor.A", "Aïko", ["pj1"]);
   pc("Actor.B", "Bo", ["pj1"]);
   v.system.crew.members = [{ uuid: "Actor.B", role: "operator" }];
-  await v.setFlag("swade-arnoks-vehicule", "passengers", [{ uuid: "Actor.A", count: 1 }]);
+  await v.setFlag("swade-arnoks-vehicle", "passengers", [{ uuid: "Actor.A", count: 1 }]);
   assert.deepEqual(aboardActors(v).map((e) => e.actor.name), ["Bo", "Aïko"]);
 });

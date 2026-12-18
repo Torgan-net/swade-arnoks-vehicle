@@ -8,7 +8,7 @@ import { actorFromUuid, isResponsibleGM } from "./foundry-utils.js";
  *  - lié (« Lié à l'acteur » coché sur son prototype de jeton, cas des Jokers) : référencé tel quel,
  *    ses états sont ceux de l'acteur sur toutes les scènes ;
  *  - non lié (Extras) : le modèle n'est pas utilisé ; le module crée une copie propre au véhicule,
- *    rangée dans le dossier « Équipages des véhicules », marquée flags.swade-arnoks-vehicule.{instanceOf, instanceFor}.
+ *    rangée dans le dossier « Équipages des véhicules », marquée flags.swade-arnoks-vehicle.{instanceOf, instanceFor}.
  *    La copie est liée (ses jetons éventuels partagent ses états) et supprimée quand le véhicule ne la référence plus.
  *  - acteur de jeton (synthétique) : déjà une instance, référencé tel quel.
  */

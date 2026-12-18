@@ -1,5 +1,5 @@
 /**
- * SWADE Arnok's Véhicule – partie « poursuites » (ancien module swade-chase) : aide aux poursuites SWADE (VF).
+ * SWADE Arnok's Vehicle – partie « poursuites » (ancien module swade-chase) : aide aux poursuites SWADE (VF).
  */
 import { MODULE_ID, VERSION } from "./constants.js";
 import { initSocket } from "./services/socket.js";

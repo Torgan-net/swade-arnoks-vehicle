@@ -33,7 +33,7 @@ function farStar() {
 
 test("Contexte de la Utilisation : Classe, caractéristiques, postes, bouclier", async () => {
   const v = farStar();
-  const sheet = { document: v, postes: v.getFlag("swade-arnoks-vehicule", "postes"), _tab: "utilisation", _locked: true, collapsed: new Set() };
+  const sheet = { document: v, postes: v.getFlag("swade-arnoks-vehicle", "postes"), _tab: "utilisation", _locked: true, collapsed: new Set() };
   const ctx = await buildSheetContext(sheet, {});
   assert.equal(ctx.displayName, "Far Star");
   assert.equal(ctx.classe, "IV");
@@ -51,7 +51,7 @@ test("Contexte de la Utilisation : Classe, caractéristiques, postes, bouclier",
 
 test("Contexte de l'onglet Équipement et de la Conception (MJ déverrouillé)", async () => {
   const v = farStar();
-  const sheet = { document: v, postes: v.getFlag("swade-arnoks-vehicule", "postes"), _tab: "conception", _locked: false, collapsed: new Set() };
+  const sheet = { document: v, postes: v.getFlag("swade-arnoks-vehicle", "postes"), _tab: "conception", _locked: false, collapsed: new Set() };
   const ctx = await buildSheetContext(sheet, {});
   assert.equal(ctx.tabs.conception, true);
   assert.equal(ctx.equipment.weapons[0].classe, "V");
@@ -67,8 +67,8 @@ test("Contexte : soutiens multiples d'un poste, acteur affiché, bonus cumulés,
   env.actors[meca.uuid] = meca;
   const postes = [{ id: "p1", label: "Barre", type: "pilote", weapons: [], mods: [], occupant: "Actor.P",
     supports: [{ id: "s1", label: "Servants", count: 10, die: 8, mod: 0 }, { id: "s2", label: "", actor: "Actor.M", count: 0, skill: "" }] }];
-  await v.setFlag("swade-arnoks-vehicule", "postes", postes);
-  await v.setFlag("swade-arnoks-vehicule", "supportBonus", { p1: { s1: { value: 2, label: "Servants" }, s2: { value: 1, label: "Mécano" } } });
+  await v.setFlag("swade-arnoks-vehicle", "postes", postes);
+  await v.setFlag("swade-arnoks-vehicle", "supportBonus", { p1: { s1: { value: 2, label: "Servants" }, s2: { value: 1, label: "Mécano" } } });
   const ctx = await buildSheetContext({ document: v, postes, _tab: "utilisation", _locked: true, collapsed: new Set() }, {});
   const sup = ctx.postes[0].supports;
   assert.equal(sup.length, 2);
@@ -86,7 +86,7 @@ test("Contexte : soutien avec acteur, choix parmi les compétences de l'acteur",
   env.actors[meca.uuid] = meca;
   const postes = [{ id: "p1", label: "Barre", type: "pilote", weapons: [], mods: [], occupant: "Actor.P",
     supports: [{ id: "s1", label: "", actor: "Actor.M2", count: 0, skill: "repair" }, { id: "s2", label: "Sans acteur", count: 3 }] }];
-  await v.setFlag("swade-arnoks-vehicule", "postes", postes);
+  await v.setFlag("swade-arnoks-vehicle", "postes", postes);
   const ctx = await buildSheetContext({ document: v, postes, _tab: "conception", _locked: false, collapsed: new Set() }, {});
   const [withActor, without] = ctx.editPostes[0].supports;
   assert.deepEqual(withActor.skillOptions, [
@@ -103,7 +103,7 @@ test("Contexte : sans compétence réglée, la première compétence de l'acteur
   meca.items = Object.assign([{ id: "k1", type: "skill", name: "Perception", system: { swid: "notice", die: { sides: 6 } } }], { get: () => null });
   env.actors[meca.uuid] = meca;
   const postes = [{ id: "p1", label: "Barre", type: "pilote", weapons: [], mods: [], supports: [{ id: "s1", actor: "Actor.M3" }] }];
-  await v.setFlag("swade-arnoks-vehicule", "postes", postes);
+  await v.setFlag("swade-arnoks-vehicle", "postes", postes);
   const ctx = await buildSheetContext({ document: v, postes, _tab: "conception", _locked: false, collapsed: new Set() }, {});
   // Rien de réglé : la première compétence de l'acteur, jamais celle du poste imposée.
   assert.deepEqual(ctx.editPostes[0].supports[0].skillOptions, [{ value: "notice", label: "Perception d6", selected: true }]);
@@ -115,10 +115,10 @@ test("Contexte : passagers listés avec leurs états et le compte à bord", asyn
   const aiko = makeCharacter({ uuid: "Actor.PA", name: "Aïko" });
   aiko.statuses.add("shaken");
   env.actors[aiko.uuid] = aiko;
-  await v.setFlag("swade-arnoks-vehicule", "passengers", ["Actor.PA", { uuid: "Actor.disparu", count: 4 }]);
-  await v.setFlag("swade-arnoks-vehicule", "passengersAnonymous", 2);
+  await v.setFlag("swade-arnoks-vehicle", "passengers", ["Actor.PA", { uuid: "Actor.disparu", count: 4 }]);
+  await v.setFlag("swade-arnoks-vehicle", "passengersAnonymous", 2);
   v.system.crew.optional = { value: 7, max: 6 };
-  const ctx = await buildSheetContext({ document: v, postes: v.getFlag("swade-arnoks-vehicule", "postes"), _tab: "utilisation", _locked: true, collapsed: new Set() }, {});
+  const ctx = await buildSheetContext({ document: v, postes: v.getFlag("swade-arnoks-vehicle", "postes"), _tab: "utilisation", _locked: true, collapsed: new Set() }, {});
   assert.equal(ctx.passengers.count, "7 / 6");
   assert.equal(ctx.passengers.over, true);
   assert.equal(ctx.crew.passengersAnonymous, 2);

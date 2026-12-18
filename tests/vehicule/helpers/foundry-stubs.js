@@ -60,13 +60,13 @@ export function installFoundryStubs() {
     getWhisperRecipients: () => []
   };
 
-  const module = { id: "swade-arnoks-vehicule", version: "test", active: true };
+  const module = { id: "swade-arnoks-vehicle", version: "test", active: true };
   globalThis.game = {
     user: { id: "u1", isGM: true, name: "MJ", targets: new Set() },
     users: { activeGM: { isSelf: true }, get: () => null },
     combats: [],
     actors: { get: (id) => Object.values(actors).find((a) => a.id === id) ?? null },
-    modules: { get: (id) => (id === "swade-arnoks-vehicule" ? module : null) },
+    modules: { get: (id) => (id === "swade-arnoks-vehicle" ? module : null) },
     settings: {
       settings: new Map(),
       register: (ns, key, data) => { calls.settings[`${ns}.${key}`] = data; },
@@ -87,7 +87,7 @@ export function installFoundryStubs() {
 export function makeVehicle({ uuid = "Actor.V", name = "Far Star", system = {}, flags = {}, items = [] } = {}) {
   const v = Object.assign(new globalThis.Actor(), {
     uuid, id: uuid.split(".").pop(), name, type: "vehicle", img: "ship.png", isOwner: true, effects: [],
-    system: structuredClone(system), flags: { "swade-arnoks-vehicule": structuredClone(flags) }, updates: []
+    system: structuredClone(system), flags: { "swade-arnoks-vehicle": structuredClone(flags) }, updates: []
   });
   v._source = { system: structuredClone(system) };
   v.items = Object.assign([...items], { get: (id) => items.find((i) => i.id === id) });

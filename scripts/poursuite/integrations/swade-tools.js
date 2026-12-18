@@ -93,7 +93,7 @@ export async function rollSkillWithSwadeTools(actor, skill, mods, title, multiAc
     const roll = await game.swadetools.skill(actor, skill.id);
     return { roll, via: "swade-tools" };
   } catch (err) {
-    console.warn("swade-arnoks-vehicule | SWADE Tools : échec de l'appel, retour au jet natif", err);
+    console.warn("swade-arnoks-vehicle | SWADE Tools : échec de l'appel, retour au jet natif", err);
     return null;
   }
 }

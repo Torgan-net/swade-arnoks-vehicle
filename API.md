@@ -1,22 +1,22 @@
-# API de SWADE Arnok's Véhicule
+# API de SWADE Arnok's Vehicle
 
-Module `swade-arnoks-vehicule` 0.1.0. Il réunit les anciens modules `swade-vehicle` (fiche véhicule, API 1) et `swade-chase` (poursuites, API 1).
+Module `swade-arnoks-vehicle` 0.1.0. Il réunit les anciens modules `swade-vehicle` (fiche véhicule, API 1) et `swade-chase` (poursuites, API 1).
 
 ```js
-const api = game.modules.get("swade-arnoks-vehicule")?.api;   // fiche véhicule : fonctions à la racine
+const api = game.modules.get("swade-arnoks-vehicle")?.api;   // fiche véhicule : fonctions à la racine
 api.poursuite.open();                                     // poursuites : sous api.poursuite
 // ou, pour une macro chargée au démarrage (les deux parties sont prêtes) :
-Hooks.once("swade-arnoks-vehicule.ready", (api) => { /* … */ });
+Hooks.once("swade-arnoks-vehicle.ready", (api) => { /* … */ });
 ```
 
 Correspondance avec les anciens modules :
 
 | Avant | Maintenant |
 |---|---|
-| `game.modules.get("swade-vehicle").api.X` | `game.modules.get("swade-arnoks-vehicule").api.X` |
-| `game.modules.get("swade-chase").api.X` | `game.modules.get("swade-arnoks-vehicule").api.poursuite.X` |
-| `Hooks.once("swade-vehicle.ready", …)`, `Hooks.once("swade-chase.ready", …)` | `Hooks.once("swade-arnoks-vehicule.ready", …)` |
-| `flags["swade-vehicle"]`, `flags["swade-chase"]` | `flags["swade-arnoks-vehicule"]` (repris par la migration) |
+| `game.modules.get("swade-vehicle").api.X` | `game.modules.get("swade-arnoks-vehicle").api.X` |
+| `game.modules.get("swade-chase").api.X` | `game.modules.get("swade-arnoks-vehicle").api.poursuite.X` |
+| `Hooks.once("swade-vehicle.ready", …)`, `Hooks.once("swade-chase.ready", …)` | `Hooks.once("swade-arnoks-vehicle.ready", …)` |
+| `flags["swade-vehicle"]`, `flags["swade-chase"]` | `flags["swade-arnoks-vehicle"]` (repris par la migration) |
 
 Autres fonctions : `api.migrer({ force: true })` relance la reprise des données des anciens modules (MJ actif ; les anciens flags l'emportent sur les nouveaux, à n'utiliser que juste après l'installation).
 
@@ -147,7 +147,7 @@ const r = await api.fireWeapon(vehicle, weaponId, { shooter, mods: [{ label: "Cl
 ## Exemple
 
 ```js
-const api = game.modules.get("swade-arnoks-vehicule").api;
+const api = game.modules.get("swade-arnoks-vehicle").api;
 const ship = canvas.tokens.controlled[0];
 console.log(api.getPilot(ship)?.name, api.getCurrentHandling(ship), api.getClasse(ship));
 for (const w of api.getWeapons(ship)) console.log(w.name, w.classe, w.fixed ? "fixe" : "", w.operator?.name);
@@ -170,8 +170,8 @@ Version de l'API : **1** (`api.poursuite.version`).
 
 ### Données de poursuite
 
-- `combat.flags["swade-arnoks-vehicule"].chase` : `{ active, type, interval, cityStreets, rooftops }`
-- `combat.flags["swade-arnoks-vehicule"].units[combatantId]` : `{ mode, status, npcCrew, marks, complicationRound, offTrackAck, turn, boardedBy, mountTokenId, complication }` ; `complication` = `{ round, suit, state, suggested, result }` ; `turn` = `{ round, planned, free, standard, exclusive }`
-- `ChatMessage.flags["swade-arnoks-vehicule"].complication` : état d'une Complication.
+- `combat.flags["swade-arnoks-vehicle"].chase` : `{ active, type, interval, cityStreets, rooftops }`
+- `combat.flags["swade-arnoks-vehicle"].units[combatantId]` : `{ mode, status, npcCrew, marks, complicationRound, offTrackAck, turn, boardedBy, mountTokenId, complication }` ; `complication` = `{ round, suit, state, suggested, result }` ; `turn` = `{ round, planned, free, standard, exclusive }`
+- `ChatMessage.flags["swade-arnoks-vehicle"].complication` : état d'une Complication.
 
 Toutes les écritures passent par le MJ actif (socket du module).

@@ -1,7 +1,7 @@
 /**
  * État de la poursuite, stocké dans les flags du combat :
- *   flags.swade-arnoks-vehicule.chase = { active, type, interval, cityStreets, rooftops }
- *   flags.swade-arnoks-vehicule.units.<combatantId> = { mode, status, npcCrew, marks:{changedPosition, liftedFoot, evaded},
+ *   flags.swade-arnoks-vehicle.chase = { active, type, interval, cityStreets, rooftops }
+ *   flags.swade-arnoks-vehicle.units.<combatantId> = { mode, status, npcCrew, marks:{changedPosition, liftedFoot, evaded},
  *                                            complicationRound, offTrackAck,
  *                                            turn:{round, planned, free, standard:[], exclusive} }
  * Toutes les écritures passent par le MJ actif (voir socket.js).
@@ -67,7 +67,7 @@ export async function writeChase(combat, patch) {
 
 /**
  * Registre des Bousculés du round : un assaillant ne Bouscule une même cible qu'une fois par tour.
- * flags.swade-arnoks-vehicule.bumps = { round, pairs: ["attaquant>cible", …] }
+ * flags.swade-arnoks-vehicle.bumps = { round, pairs: ["attaquant>cible", …] }
  */
 export function alreadyBumped(combat, attackerId, targetId) {
   const b = combat?.flags?.[MODULE_ID]?.bumps;

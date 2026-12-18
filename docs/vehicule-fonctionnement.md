@@ -2,7 +2,7 @@
 
 Ce document décrit ce que fait le module, du point de vue de la table de jeu. Pour l'installation et le développement, voir `README.md` ; pour l'interface de programmation, voir `API.md`.
 
-SWADE Arnok's Véhicule propose une **fiche alternative pour les acteurs de type Véhicule** du système SWADE (Foundry VTT v14, SWADE 6.x). Elle est en français (terminologie VF) et se choisit dans *Configurer la fiche* → « Fiche véhicule SWADE Arnok's Véhicule (test) ». Les données restent celles du véhicule SWADE ; le module ajoute ses propres informations dans les flags `swade-arnoks-vehicule`.
+SWADE Arnok's Vehicle propose une **fiche alternative pour les acteurs de type Véhicule** du système SWADE (Foundry VTT v14, SWADE 6.x). Elle est en français (terminologie VF) et se choisit dans *Configurer la fiche* → « Fiche véhicule SWADE Arnok's Vehicle (test) ». Les données restent celles du véhicule SWADE ; le module ajoute ses propres informations dans les flags `swade-arnoks-vehicle`.
 
 ---
 
@@ -242,4 +242,4 @@ Les dégâts Heavy Metal et les actions des mods restent gérés par le module e
 
 ## 13. API
 
-Les autres modules et les macros (par exemple une macro de Clash) accèdent aux données et aux jets par `game.modules.get("swade-arnoks-vehicule").api`. Le hook `swade-arnoks-vehicule.ready` est émis quand l'API est prête. Le détail est dans `API.md`.
+Les autres modules et les macros (par exemple une macro de Clash) accèdent aux données et aux jets par `game.modules.get("swade-arnoks-vehicle").api`. Le hook `swade-arnoks-vehicle.ready` est émis quand l'API est prête. Le détail est dans `API.md`.

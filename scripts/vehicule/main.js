@@ -1,5 +1,5 @@
 /**
- * SWADE Arnok's Véhicule – partie « fiche véhicule » (ancien module swade-vehicle)
+ * SWADE Arnok's Vehicle – partie « fiche véhicule » (ancien module swade-vehicle)
  * Foundry VTT v14 uniquement · système SWADE 6.x
  *
  * Point d'entrée : assemble le module, sans logique propre.
@@ -36,7 +36,7 @@ Hooks.once("init", () => {
   foundry.applications.apps.DocumentSheetConfig.registerSheet(Actor, MODULE_ID, SwadeVehicleSheet, {
     types: ["vehicle"],
     makeDefault: false,
-    label: "Fiche véhicule SWADE Arnok's Véhicule (test)"
+    label: "Fiche véhicule SWADE Arnok's Vehicle (test)"
   });
   game.modules.get(MODULE_ID).api = api;
   console.log(`${MODULE_ID} | v${VERSION} | fiche véhicule enregistrée`);
@@ -44,4 +44,4 @@ Hooks.once("init", () => {
 
 Hooks.once("setup", patchVehicleScale);
 
-/* Le hook « swade-arnoks-vehicule.ready » est lancé par scripts/main.js, une fois les deux parties prêtes. */
+/* Le hook « swade-arnoks-vehicle.ready » est lancé par scripts/main.js, une fois les deux parties prêtes. */

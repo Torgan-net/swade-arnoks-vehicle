@@ -5,14 +5,14 @@ import { installFoundryStubs, buildDumpWorld } from "../helpers/foundry-stubs.js
 const stubs = installFoundryStubs({ gm: true });
 let world, mods;
 const cb = (id) => world.combatants.find((c) => c.id === id);
-const units = () => world.combat.flags["swade-arnoks-vehicule"].units;
+const units = () => world.combat.flags["swade-arnoks-vehicle"].units;
 
 before(async () => {
   await import("../../../scripts/poursuite/main.js");
   Hooks.callAll("init");
   Hooks.callAll("ready");
   world = buildDumpWorld(stubs);
-  world.combat.flags = { "swade-arnoks-vehicule": { chase: { active: true, type: "ground", interval: 5 }, units: {} } };
+  world.combat.flags = { "swade-arnoks-vehicle": { chase: { active: true, type: "ground", interval: 5 }, units: {} } };
   mods = {
     chase: await import("../../../scripts/poursuite/services/chase.js"),
     socket: await import("../../../scripts/poursuite/services/socket.js"),
@@ -55,7 +55,7 @@ test("Fatigue de la monture : malus ajouté aux jets de Manœuvre du cavalier", 
 });
 
 test("Échec critique monté (3-4) : la Fatigue s'applique à la monture", async () => {
-  const msg = await ChatMessage.create({ content: "", flags: { "swade-arnoks-vehicule": { complication: {
+  const msg = await ChatMessage.create({ content: "", flags: { "swade-arnoks-vehicle": { complication: {
     combatId: "combat1", combatantId: "cJa", round: 1, name: "Janar", actionLabel: "3♣",
     mode: "mounted", suit: "spades", cityStreets: false, rooftops: false, state: "pending" } } } });
   globalThis.__rollTotal = 4;

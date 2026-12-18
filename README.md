@@ -1,4 +1,4 @@
-# SWADE Arnok's Véhicule
+# SWADE Arnok's Vehicle
 
 Module Foundry VTT **v14** pour le système **SWADE 6.x** (VF). Il réunit deux anciens modules :
 
@@ -9,11 +9,11 @@ API : [API.md](API.md). Versions : [CHANGELOG.md](CHANGELOG.md).
 
 ## Installation
 
-Manifeste : `https://github.com/Torgan-net/swade-arnoks-vehicule/releases/latest/download/module.json`
+Manifeste : `https://github.com/Torgan-net/swade-arnoks-vehicle/releases/latest/download/module.json`
 
 ### Remplacer swade-vehicle et swade-chase
 
-1. Dans le monde : **désactiver** `swade-vehicle` et `swade-chase`, activer `swade-arnoks-vehicule`. Ne pas désinstaller les anciens avant d'avoir vérifié la reprise.
+1. Dans le monde : **désactiver** `swade-vehicle` et `swade-chase`, activer `swade-arnoks-vehicle`. Ne pas désinstaller les anciens avant d'avoir vérifié la reprise.
 2. Recharger. Au premier lancement, le MJ actif reprend une fois les données des anciens modules (postes, passagers, journal, Dégradations, état des poursuites, fiche choisie, réglages). Une notification résume la reprise et liste les macros du monde qui appellent encore `swade-vehicle` ou `swade-chase`.
 3. Corriger ces macros (voir la correspondance dans [API.md](API.md)).
 4. Les anciens flags restent sur les documents : revenir aux anciens modules reste possible.
@@ -24,7 +24,7 @@ Non repris : les compendiums (documents hors monde).
 
 ```
 scripts/
-  main.js            point d'entrée : charge les deux parties, migration, hook « swade-arnoks-vehicule.ready »
+  main.js            point d'entrée : charge les deux parties, migration, hook « swade-arnoks-vehicle.ready »
   constants.js       identifiant, version, anciens identifiants
   migration/         reprise des données des anciens modules (rules.js pur, service.js Foundry)
   vehicule/          fiche véhicule : rules/, services/, integrations/, sheets/, api.js, settings.js
@@ -54,7 +54,7 @@ Publication : incrémenter la version dans `module.json` et `scripts/constants.j
 
 ## Ce que le module écrit
 
-Données propres au module sous `flags.swade-arnoks-vehicule` :
+Données propres au module sous `flags.swade-arnoks-vehicle` :
 
 - acteur véhicule : postes, occupants, Classe forcée, options, journal (200 entrées), Dégradations, énergie, bonus de soutien, passagers, droits d'observation accordés ;
 - instances d'Extras créées pour un véhicule : `instanceOf` (modèle), `instanceFor` (véhicule) ;

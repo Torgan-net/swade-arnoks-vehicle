@@ -101,7 +101,7 @@ export function armRollDialog({ multiAction = 1, mods = [] } = {}, { timeout = 1
       }
       if (mods.length && !(await injectModifiers(rootOf, mods))) {
         ui.notifications.warn("Ajoutez les modificateurs de poursuite à la main dans la fenêtre de jet (voir le message privé).");
-        console.warn("swade-arnoks-vehicule | ligne « Ajout » introuvable dans", name);
+        console.warn("swade-arnoks-vehicle | ligne « Ajout » introuvable dans", name);
       }
     })();
   };

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { deduceMode } from "../../../scripts/poursuite/rules/mode.js";
 
-test("véhicule : sous-type d'après sa compétence de manœuvre (swade-arnoks-vehicule)", () => {
+test("véhicule : sous-type d'après sa compétence de manœuvre (swade-arnoks-vehicle)", () => {
   assert.equal(deduceMode({ isVehicle: true, vehicleSkill: "Piloting" }), "air");
   assert.equal(deduceMode({ isVehicle: true, vehicleSkill: "Pilotage" }), "air");
   assert.equal(deduceMode({ isVehicle: true, vehicleSkill: "Boating" }), "boat");

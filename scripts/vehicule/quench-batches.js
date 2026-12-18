@@ -14,9 +14,9 @@ Hooks.on("quenchReady", (quench) => {
     let ship, pilot;
 
     before(async () => {
-      pilot = await Actor.create({ name: "[Test swade-arnoks-vehicule] Pilote", type: "character" });
+      pilot = await Actor.create({ name: "[Test swade-arnoks-vehicle] Pilote", type: "character" });
       ship = await Actor.create({
-        name: "[Test swade-arnoks-vehicule] Vaisseau (Class IV)", type: "vehicle",
+        name: "[Test swade-arnoks-vehicle] Vaisseau (Class IV)", type: "vehicle",
         system: { size: 21, scale: 0, handling: -2, toughness: { total: 45, armor: 20 }, wounds: { value: 0, max: 8 }, driver: { skill: "Piloting" } }
       });
     });

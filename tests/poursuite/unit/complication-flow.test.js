@@ -5,7 +5,7 @@ import { installFoundryStubs, buildDumpWorld } from "../helpers/foundry-stubs.js
 const stubs = installFoundryStubs({ gm: true });
 let world, mods;
 const cb = (id) => world.combatants.find((c) => c.id === id);
-const unit = (id) => world.combat.flags["swade-arnoks-vehicule"].units[id] ?? {};
+const unit = (id) => world.combat.flags["swade-arnoks-vehicle"].units[id] ?? {};
 const rollsOf = (name) => stubs.updates.filter((u) => u.doc === "roll" && u.name === name);
 
 before(async () => {
@@ -14,7 +14,7 @@ before(async () => {
   Hooks.callAll("ready");
   world = buildDumpWorld(stubs);
   world.combat.combatant = cb("cEd");                // ce n'est pas encore le tour de Janar (10♣)
-  world.combat.flags = { "swade-arnoks-vehicule": { chase: { active: true, type: "ground", interval: 5 }, units: {} } };
+  world.combat.flags = { "swade-arnoks-vehicle": { chase: { active: true, type: "ground", interval: 5 }, units: {} } };
   mods = {
     flow: await import("../../../scripts/poursuite/services/complication-flow.js"),
     chase: await import("../../../scripts/poursuite/services/chase.js"),
@@ -86,7 +86,7 @@ test("jeton hors piste : enseigne demandée (choix du MJ ou du joueur), puis jet
 });
 
 test("véhicule : l'annonce nomme le pilote et la Perte de contrôle", async () => {
-  game.modules.set("swade-arnoks-vehicule", { id: "swade-arnoks-vehicule", active: true, api: {
+  game.modules.set("swade-arnoks-vehicle", { id: "swade-arnoks-vehicle", active: true, api: {
     getPilot: () => ({ name: "Brent Hardcastle" }), getManeuverSkill: () => ({ key: "Driving", label: "Conduite" }),
     rollManeuver: async () => ({ total: 5 })
   } });
@@ -110,7 +110,7 @@ test("combat de poursuite SWADE (type « chase ») : annonce conservée, mais pa
   world.combat.type = "chase";
   world.combat.combatant = ja;
   world.combat.round = 7;
-  world.combat.flags["swade-arnoks-vehicule"].units.cJa = { status: "in" };
+  world.combat.flags["swade-arnoks-vehicle"].units.cJa = { status: "in" };
   const msgs = stubs.created.length;
   const rolls = rollsOf("Janar").length;
   await mods.flow.startComplicationGM(world.combat);

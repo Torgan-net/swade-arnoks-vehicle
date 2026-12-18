@@ -164,7 +164,7 @@ export async function repairCriticals(vehicle) {
 }
 
 /* ------------------------------------------------------------------ */
-/* API publique : game.modules.get("swade-arnoks-vehicule").api                */
+/* API publique : game.modules.get("swade-arnoks-vehicle").api                */
 /* ------------------------------------------------------------------ */
 /*
  * Lecture seule sauf mention contraire. Chaque fonction accepte un acteur véhicule,

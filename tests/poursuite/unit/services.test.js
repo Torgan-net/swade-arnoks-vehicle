@@ -21,7 +21,7 @@ before(async () => {
 });
 
 test("l'API de poursuite est publiée au chargement (api.poursuite)", () => {
-  const api = game.modules.get("swade-arnoks-vehicule").api.poursuite;
+  const api = game.modules.get("swade-arnoks-vehicle").api.poursuite;
   assert.equal(api.version, 1);
   assert.equal(typeof api.open, "function");
 });
@@ -36,8 +36,8 @@ test("lecture de la piste CCM : 9 cartes à enseigne de la scène courante", () 
 test("démarrer la poursuite : Kapla hors piste → question au MJ, puis Complication de Janar (son tour)", async () => {
   globalThis.__dialogAnswer = "support";
   await mods.handlers.startChase(world.combat);
-  const units = world.combat.flags["swade-arnoks-vehicule"].units;
-  assert.equal(world.combat.flags["swade-arnoks-vehicule"].chase.active, true);
+  const units = world.combat.flags["swade-arnoks-vehicle"].units;
+  assert.equal(world.combat.flags["swade-arnoks-vehicle"].chase.active, true);
   assert.equal(units.cKa.status, "support");
   assert.equal(units.cKa.offTrackAck, "4007,1270");
   assert.equal(units.cJa.complication.state, "pending");
@@ -62,7 +62,7 @@ test("pas de seconde Complication pour le même round", async () => {
 test("une unité déjà traitée n'est pas redemandée tant que son jeton ne bouge pas", async () => {
   globalThis.__dialogAnswer = "out";
   await mods.watchers.checkOffTrack(world.combat);
-  assert.equal(world.combat.flags["swade-arnoks-vehicule"].units.cKa.status, "support");
+  assert.equal(world.combat.flags["swade-arnoks-vehicle"].units.cKa.status, "support");
 });
 
 test("actions de Janar : écarts calculés, Fuir impossible", () => {
@@ -85,7 +85,7 @@ test("Échec de la Complication sur un pique, à pied : dé impair → Fatigue a
   await asGM("unitComplicationResolve", { combatId: "combat1", combatantId: "cJa", outcome: "failure" });
   const janar = world.combatants.find((c) => c.id === "cJa").actor;
   assert.equal(janar.system.fatigue.value, 1);
-  assert.equal(world.combat.flags["swade-arnoks-vehicule"].units.cJa.complication.state, "resolved");
+  assert.equal(world.combat.flags["swade-arnoks-vehicle"].units.cJa.complication.state, "resolved");
   assert.match(stubs.created.at(-1).content, /Fatigue appliquée : 1 \/ 2/);
 });
 
@@ -101,7 +101,7 @@ test("jet d'action : Changer de position en action → +2 et marque du tour", as
   const roll = stubs.updates.filter((u) => u.doc === "roll").at(-1);
   assert.equal(roll.name, "Edrin \"Ed\"");
   assert.deepEqual(roll.opts.additionalMods.map((m) => m.value), [2]);
-  assert.equal(world.combat.flags["swade-arnoks-vehicule"].units.cEd.marks.changedPosition, 1);
+  assert.equal(world.combat.flags["swade-arnoks-vehicle"].units.cEd.marks.changedPosition, 1);
   const view = mods.chase.computeChaseView(world.combat);
   assert.equal(mods.chase.actionsFor(view, "cEd").find((a) => a.id === "changePosition").available, false);
 });
@@ -261,7 +261,7 @@ test("panneau : quand le tour change, il suit le participant actif", async () =>
 test("« Fin du tour » anticipée : avertissement s'il reste des actions, puis participant suivant", async () => {
   const app = new mods.panel.ChasePanel();
   app.selectedId = "cJa";
-  world.combat.flags["swade-arnoks-vehicule"].units.cJa.turn = null;      // rien joué ce tour
+  world.combat.flags["swade-arnoks-vehicle"].units.cJa.turn = null;      // rien joué ce tour
   const n = stubs.updates.filter((u) => u.doc === "nextTurn").length;
   let warned = null;
   const confirm = foundry.applications.api.DialogV2.confirm;
@@ -290,7 +290,7 @@ test("forcer la réouverture du panneau : seulement là où il est fermé", asyn
 
 test("Se dérober : texte adapté à un véhicule ou à un personnage à pied", async () => {
   const ed = world.combatants.find((c) => c.id === "cEd");
-  world.combat.flags["swade-arnoks-vehicule"].units.cEd = { turn: null };
+  world.combat.flags["swade-arnoks-vehicle"].units.cEd = { turn: null };
   await mods.handlers.runActionApply(world.combat, "cEd", "evade", "evadeFree");
   const foot = stubs.created.at(-1).content;
   assert.doesNotMatch(foot, /son véhicule/);
