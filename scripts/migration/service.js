@@ -13,8 +13,8 @@ import { CLIENT_SETTING_KEYS, SETTING_KEYS, flagUpdate, migrateSheetClasses, rea
 /** 2 : ajout de swade-clash (état des Clash dans les combats, cartes de chat). Les reprises sont idempotentes. */
 export const MIGRATION_VERSION = 2;
 
-/** Option de mise à jour : les automatismes du module (journal, équipage) ignorent ces écritures. */
-const OPTIONS = { swvMigration: true, render: false };
+/** Option de mise à jour (un objet neuf par écriture : Foundry y inscrit parent) : les automatismes du module (journal, équipage) ignorent ces écritures. */
+const options = () => ({ swvMigration: true, render: false });
 
 export function registerMigrationSettings() {
   game.settings.register(MODULE_ID, "migrationVersion", {
@@ -40,14 +40,14 @@ const updateFor = (doc) => {
 /** Met à jour les documents d'une collection du monde ; renvoie le nombre de documents modifiés. */
 async function migrateWorld(collection) {
   const updates = [...(collection ?? [])].map(updateFor).filter(Boolean);
-  if (updates.length) await collection.documentClass.updateDocuments(updates, OPTIONS);
+  if (updates.length) await collection.documentClass.updateDocuments(updates, options());
   return updates.length;
 }
 
 /** Met à jour des documents incorporés (objets, effets, jetons, combattants) d'un parent. */
 async function migrateEmbedded(parent, name, docs) {
   const updates = [...(docs ?? [])].map(updateFor).filter(Boolean);
-  if (updates.length) await parent.updateEmbeddedDocuments(name, updates, OPTIONS);
+  if (updates.length) await parent.updateEmbeddedDocuments(name, updates, options());
   return updates.length;
 }
 
@@ -107,7 +107,7 @@ export async function migrateLegacyData({ force = false } = {}) {
         const actor = token.actorLink ? null : token.actor;
         if (!actor) continue;
         const up = flagUpdate(actor.flags, LEGACY_IDS, MODULE_ID);
-        if (up) { await actor.update(up, OPTIONS); count.documents += 1; }
+        if (up) { await actor.update(up, options()); count.documents += 1; }
         count.documents += await migrateActorContent(actor);
       }
     }

@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 0.2.2 — 18/12/2026
+
+- Migration : correction de l'arrêt « ChatMessage is not a valid embedded Document within the Token Document ». Les écritures de la migration partageaient un seul objet d'options, dans lequel Foundry inscrit le parent ; la mise à jour des messages héritait du dernier jeton traité. Chaque écriture reçoit maintenant ses propres options. Une migration interrompue se relance au chargement suivant (reprises idempotentes).
+- Les avertissements de dépréciation `driver.id` (système SWADE) et l'erreur `swade-tools.noWoundFatigueIcon` (module swade-tools) pendant la migration ne viennent pas de ce module et ne l'interrompent pas.
+
 ## 0.2.1 — 18/12/2026
 
 - Manifeste : Quench n'est plus recommandé (module non vérifié pour Foundry v14). Les lots Quench restent dans le code et ne servent que si Quench est installé.

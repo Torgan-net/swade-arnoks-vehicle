@@ -95,6 +95,14 @@ test("migration : écritures marquées swvMigration (journal et équipage les ig
   assert.equal(actor.updates[0].options.swvMigration, true);
 });
 
+test("migration : chaque écriture reçoit son propre objet d'options (Foundry y écrit parent)", async () => {
+  await migrateLegacyData();
+  const all = [actor, effect, item, synth, combat, message].flatMap((d) => d.updates.map((u) => u.options));
+  assert.ok(all.length > 3);
+  assert.equal(new Set(all).size, all.length, "un objet d'options par appel");
+  for (const o of all) assert.deepEqual(Object.keys(o).sort(), ["render", "swvMigration"]);
+});
+
 test("migration : une seule fois", async () => {
   await migrateLegacyData();
   actor.updates.length = 0;

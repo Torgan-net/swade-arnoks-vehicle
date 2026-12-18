@@ -1,10 +1,10 @@
-# Développement
+# Notes Techniques
 
 Notes techniques du module (structure, tests, publication, données écrites). Présentation des fonctionnalités : [README.md](../README.md).
 
 ## Structure
 
-```
+```text
 scripts/
   main.js            point d'entrée : charge les trois parties, migration, hook « swade-arnoks-vehicle.ready »
   constants.js       identifiant, version, anciens identifiants
