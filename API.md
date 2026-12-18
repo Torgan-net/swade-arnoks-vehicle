@@ -1,6 +1,6 @@
 # API de SWADE Arnok's Vehicle
 
-Module `swade-arnoks-vehicle` 0.2.0. Il réunit les anciens modules `swade-vehicle` (fiche véhicule, API 1), `swade-chase` (poursuites, API 1) et `swade-clash` (Clash, API 1).
+Module `swade-arnoks-vehicle` 0.2.1. Il réunit les anciens modules `swade-vehicle` (fiche véhicule, API 1), `swade-chase` (poursuites, API 1) et `swade-clash` (Clash, API 1).
 
 ```js
 const api = game.modules.get("swade-arnoks-vehicle")?.api;   // fiche véhicule : fonctions à la racine

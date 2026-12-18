@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 0.2.1 — 18/12/2026
+
+- Manifeste : Quench n'est plus recommandé (module non vérifié pour Foundry v14). Les lots Quench restent dans le code et ne servent que si Quench est installé.
+
 ## 0.2.0 — 18/12/2026
 
 Intégration de `swade-clash` 0.6.0 (scènes de Clash du Science Fiction Companion), sans changement de règles.

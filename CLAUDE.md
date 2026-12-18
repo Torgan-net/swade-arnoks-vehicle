@@ -4,7 +4,7 @@ Module Foundry VTT **v14** pour le système **SWADE 6.x**, qui réunit la fiche 
 
 - Identifiant : `swade-arnoks-vehicle` · titre : SWADE Arnok's Vehicle.
 - Dépôt : `Torgan-net/swade-arnoks-vehicle`. Sources d'origine : `Torgan-net/monde-foundry`, dossier `Macros/V14/modules/swade-vehicle` et `…/swade-chase` (gelés depuis la fusion du 18/12/2026) ; `swade-clash` intégré le 18/12/2026 (0.2.0).
-- Version courante : voir `module.json` (0.2.0 à la rédaction de ce fichier).
+- Version courante : voir `module.json` (0.2.1 à la rédaction de ce fichier).
 - **Langue de travail : français, vouvoiement.** Terminologie VF officielle de SWADE.
 - Modules frères : `swade-arnoks-macros` (SAM), `swade-arnok-westmarches` (SAW), `swade-arnok-tweaks`.
 
