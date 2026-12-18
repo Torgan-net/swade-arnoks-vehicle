@@ -1,0 +1,494 @@
+<div class="swv-sheet">
+
+  <header class="swv-head">
+    <img class="swv-portrait" src="{{img}}" alt="Image du véhicule" title="Clic : changer l'image · clic droit : l'agrandir">
+    <div class="swv-title">
+      <div class="swv-name-row">
+        <h1>{{displayName}}</h1>
+        {{#if classe}}<span class="swv-classe">Classe {{classe}}</span>{{/if}}
+        {{#if isGM}}{{#if inCombat}}
+        <label class="swv-hm-switch {{#if heavyMetal}}is-active{{/if}}"><input type="checkbox" data-hm-combat {{#if heavyMetal}}checked{{/if}}> Heavy Metal (combat)</label>
+        {{/if}}{{else}}{{#if heavyMetal}}<span class="swv-hm-switch is-active">Heavy Metal</span>{{/if}}{{/if}}
+      </div>
+      <p>{{subtitle}}</p>
+    </div>
+    {{#if isGM}}
+    <div class="swv-head-btns">
+    <button type="button" class="swv-lock" data-action="openTweaks"><i class="fa-solid fa-sliders"></i> Tweaks</button>
+    <button type="button" class="swv-lock" data-action="toggleLock">
+      {{#if locked}}<i class="fa-solid fa-lock"></i> Opération{{else}}<i class="fa-solid fa-lock-open"></i> Conception{{/if}}
+    </button>
+    </div>
+    {{/if}}
+  </header>
+
+  <section class="swv-stats">
+    {{#each stats}}
+    <div class="swv-stat {{#if warn}}is-warn{{/if}}"><span class="swv-lbl">{{label}}</span><span class="swv-val">{{value}}</span></div>
+    {{/each}}
+    {{#if shield}}
+    <div class="swv-stat {{#unless shield.value}}is-warn{{/unless}}">
+      <span class="swv-lbl">Bouclier</span>
+      <span class="swv-val">{{shield.value}} / {{shield.max}}</span>
+      <span class="swv-wound-btns">
+        {{#if canSpendEnergy}}
+        <button type="button" class="swv-ui swv-energy-btn" data-action="shieldSoak" {{#unless shield.value}}disabled{{/unless}} title="Encaisser des Blessures déjà subies">Encaisser</button>
+        <button type="button" class="swv-ui swv-energy-btn" data-action="shieldEmergency" title="Recharge d'urgence (jet d'Électronique)">Urgence</button>
+        {{/if}}
+        {{#if isGM}}<button type="button" class="swv-energy-btn" data-action="shieldFull" aria-label="Recharge complète du bouclier" title="Recharge complète (10 minutes hors combat)">+</button>{{/if}}
+      </span>
+    </div>
+    {{/if}}
+    {{#if features.energy}}
+    <div class="swv-stat {{#if energy.low}}is-warn{{/if}}">
+      <span class="swv-lbl">Énergie</span>
+      <span class="swv-val">{{energy.value}} / {{energy.max}}</span>
+      <span class="swv-wound-btns">
+        {{#if canSpendEnergy}}<button type="button" class="swv-ui swv-energy-btn" data-action="spendEnergy">Dépenser</button>{{/if}}
+        {{#if isGM}}<button type="button" class="swv-energy-btn" data-action="rechargeEnergy" aria-label="Recharger l'Énergie">+</button>{{/if}}
+      </span>
+    </div>
+    {{/if}}
+    <div class="swv-stat is-wounds">
+      <span class="swv-lbl">Blessures</span>
+      <span class="swv-val {{#if wounds.over}}is-alert{{/if}}">{{wounds.value}} / {{wounds.max}}{{#if wounds.over}} · épave{{/if}}</span>
+      {{#if isGM}}
+      <span class="swv-wound-btns">
+        <button type="button" data-action="wound" data-delta="-1" aria-label="Retirer une Blessure">−</button>
+        <button type="button" data-action="wound" data-delta="1" aria-label="Ajouter une Blessure">+</button>
+      </span>
+      {{/if}}
+    </div>
+  </section>
+
+  <section class="swv-status">
+    <span class="swv-lbl">État</span>
+    {{#each statuses}}
+    <button type="button" class="swv-chip {{#if active}}is-active{{/if}}" data-action="toggleStatus" data-key="{{key}}" {{#unless ../isGM}}disabled{{/unless}}>{{label}}</button>
+    {{/each}}
+    <span class="swv-spacer"></span>
+    {{#if crewAlert}}<span class="swv-chip is-alert">{{crewAlert}}</span>{{/if}}
+  </section>
+
+  {{#if features.energy}}{{#if power.available}}
+  <section class="swv-status">
+    <span class="swv-lbl">Énergie</span>
+    {{#if power.active}}<span class="swv-chip is-active">{{power.label}}</span><span class="swv-hint">{{power.effects}}</span>{{else}}<span class="swv-hint">répartition normale</span>{{/if}}
+    <span class="swv-spacer"></span>
+    {{#if canSpendEnergy}}
+    <button type="button" class="swv-chip swv-ui" data-action="divertPower">Répartir</button>
+    {{#if power.active}}<button type="button" class="swv-chip swv-ui" data-action="restorePower">Rétablir</button>{{/if}}
+    {{/if}}
+  </section>
+  {{/if}}{{/if}}
+
+  {{#if critSummary}}
+  <section class="swv-status"><span class="swv-lbl">Dégradations</span><span class="swv-chip is-alert">{{critSummary}}</span></section>
+  {{/if}}
+  {{#if isGM}}
+  <section class="swv-status swv-gm-bar">
+    <span class="swv-lbl">MJ</span>
+    <button type="button" class="swv-chip" data-action="outOfControl">Perte de contrôle</button>
+    <button type="button" class="swv-chip" data-action="critical">Dégradation critique</button>
+    {{#if critSummary}}<button type="button" class="swv-chip" data-action="repair">Réparer</button>{{/if}}
+  </section>
+  {{/if}}
+
+  <nav class="swv-tabs">
+    <button type="button" data-tab-button data-action="switchTab" data-swv-tab="utilisation" class="{{#if tabs.utilisation}}is-active{{/if}}">Utilisation</button>
+    {{#if features.cargo}}
+    <button type="button" data-tab-button data-action="switchTab" data-swv-tab="cargaison" class="{{#if tabs.cargaison}}is-active{{/if}}">Cargaison</button>
+    {{/if}}
+    <button type="button" data-tab-button data-action="switchTab" data-swv-tab="equipement" class="{{#if tabs.equipement}}is-active{{/if}}">Équipement</button>
+    <button type="button" data-tab-button data-action="switchTab" data-swv-tab="journal" class="{{#if tabs.journal}}is-active{{/if}}">Journal</button>
+    {{#if showConception}}
+    <button type="button" data-tab-button data-action="switchTab" data-swv-tab="conception" class="{{#if tabs.conception}}is-active{{/if}}">Conception</button>
+    {{/if}}
+  </nav>
+
+  <div class="swv-body">
+
+    {{#if tabs.utilisation}}
+    <div class="swv-section-head">
+      <h2 class="swv-sec">Postes</h2>
+      {{#unless isGM}}<span class="swv-hint">seuls les postes de votre personnage sont actifs</span>{{/unless}}
+      <span class="swv-spacer"></span>
+      {{#if postes.length}}
+      <button type="button" class="swv-ui swv-link" data-action="collapseAll" data-mode="collapse">tout replier</button>
+      <button type="button" class="swv-ui swv-link" data-action="collapseAll" data-mode="expand">tout déplier</button>
+      {{/if}}
+    </div>
+
+    {{#each postes}}
+    <article class="swv-poste {{#if mine}}is-mine{{/if}} {{#if collapsed}}is-collapsed{{/if}}" data-poste-id="{{id}}">
+      <div class="swv-seat" data-poste-id="{{id}}">
+        {{#if occupant}}
+        <img class="swv-token {{seatClass}}" src="{{occupant.img}}" alt="" data-uuid="{{occupant.uuid}}" title="Double-clic : ouvrir la fiche de {{occupant.name}}">
+        <span class="swv-who"><strong>{{occupant.name}}</strong>{{#if mine}}<br>vous{{/if}}</span>
+        {{#if occupant.statuses.length}}
+        <div class="swv-statuses">
+          {{#each occupant.statuses}}<span class="swv-st" title="{{label}}">{{#if img}}<img src="{{img}}" alt="">{{/if}}{{label}}</span>{{/each}}
+        </div>
+        {{/if}}
+        {{#if ../isGM}}<button type="button" class="swv-link" data-action="clearOccupant" data-poste-id="{{id}}">retirer</button>{{/if}}
+        {{else}}
+        <div class="swv-token is-empty">{{#if ../isGM}}déposer{{else}}vacant{{/if}}</div>
+        <span class="swv-who">poste vacant</span>
+        {{/if}}
+      </div>
+
+      <div class="swv-poste-body">
+        <div class="swv-poste-head">
+          <span class="swv-tag type-{{type}}">{{typeLabel}}</span>
+          <strong>{{label}}</strong>
+          {{#if collapsed}}{{#if occupant}}<span class="swv-hint">{{occupant.name}}</span>{{/if}}{{/if}}
+          <span class="swv-spacer"></span>
+          <button type="button" class="swv-ui swv-collapse" data-action="toggleCollapse"
+            aria-expanded="{{#if collapsed}}false{{else}}true{{/if}}" aria-label="{{#if collapsed}}Déplier{{else}}Replier{{/if}} le poste {{label}}">
+            <i class="fa-solid {{#if collapsed}}fa-chevron-down{{else}}fa-chevron-up{{/if}}"></i>
+          </button>
+        </div>
+
+        {{#if isPilot}}
+        <div class="swv-row">
+          <button type="button" class="swv-roll swv-primary" data-action="maneuver" data-can-act="{{#if hasManeuverSkill}}{{canAct}}{{else}}false{{/if}}" {{#unless canAct}}disabled{{/unless}} {{#unless hasManeuverSkill}}disabled{{/unless}}>Manœuvre</button>
+          <span class="swv-hint">{{maneuverHint}}</span>
+        </div>
+        {{/if}}
+
+        {{#each supports}}
+        <div class="swv-row swv-item-row swv-support-row" data-poste-id="{{../id}}" data-support-id="{{id}}">
+          {{#if actorImg}}<img class="swv-support-token" src="{{actorImg}}" alt="">{{/if}}
+          <span class="swv-item-name" title="{{text}}">Soutien : {{label}}</span>
+          <span class="swv-spacer"></span>
+          <button type="button" class="swv-roll" data-action="groupRoll" data-support-id="{{id}}" data-can-act="{{../canGroup}}" {{#unless ../canGroup}}disabled{{/unless}}>{{#if actorName}}Jet de soutien{{else}}Jet de groupe{{/if}}</button>
+        </div>
+        {{/each}}
+        {{#if supportPending}}<div class="swv-row"><span class="swv-chip is-active">soutien {{supportPending}} au prochain jet</span></div>{{/if}}
+
+        {{#if isAutre}}
+        <div class="swv-row">
+          <button type="button" class="swv-roll swv-primary" data-action="posteSkill" data-can-act="{{canAct}}" {{#unless canAct}}disabled{{/unless}}>Jet : {{skill}}</button>
+        </div>
+        {{/if}}
+
+        {{#each weapons}}
+        <div class="swv-row swv-item-row">
+          <span class="swv-item-name">{{name}}{{#if classe}} <span class="swv-classe is-small">Classe {{classe}}</span>{{/if}}{{#if destroyed}} <span class="swv-chip is-alert">détruite</span>{{/if}}</span>
+          <span class="swv-hint">{{stats}}</span>
+          <span class="swv-spacer"></span>
+          <button type="button" class="swv-roll swv-primary" data-action="fire" data-item-id="{{id}}" data-can-act="{{canAct}}" {{#unless canAct}}disabled{{/unless}}>Tir</button>
+          {{#each actions}}
+          <button type="button" class="swv-roll" data-action="weaponAction" data-item-id="{{../id}}" data-action-id="{{id}}" data-can-act="{{../canAct}}" {{#unless ../canAct}}disabled{{/unless}}>{{name}}</button>
+          {{/each}}
+          <button type="button" class="swv-roll" data-action="damage" data-item-id="{{id}}" data-can-act="{{canAct}}" {{#unless canAct}}disabled{{/unless}}>{{#if @root.heavyMetal}}{{#if classe}}Dégâts HM{{else}}Dégâts{{/if}}{{else}}Dégâts{{/if}}</button>
+          {{#unless @root.heavyMetal}}{{#if classe}}
+          <button type="button" class="swv-roll" data-action="damageHM" data-item-id="{{id}}" data-can-act="{{canAct}}" {{#unless canAct}}disabled{{/unless}} title="Résolution Heavy Metal ponctuelle">Dégâts HM</button>
+          {{/if}}{{/unless}}
+        </div>
+        {{/each}}
+
+        {{#each mods}}
+        <div class="swv-row swv-item-row">
+          <span class="swv-item-name">{{name}}</span>
+          {{#if charges}}<span class="swv-hint">charges {{charges}}</span>{{/if}}
+          <span class="swv-spacer"></span>
+          {{#each actions}}
+          <button type="button" class="swv-roll" data-action="modAction" data-item-id="{{../id}}" data-action-id="{{id}}" data-can-act="{{../canAct}}" {{#unless ../canAct}}disabled{{/unless}}>{{name}}</button>
+          {{else}}
+          <span class="swv-hint">aucune action définie sur le mod</span>
+          {{/each}}
+        </div>
+        {{/each}}
+      </div>
+    </article>
+    {{else}}
+    <p class="swv-empty">Aucun poste défini.{{#if isGM}} Déposez un acteur sur la fiche pour créer un poste, ou déverrouillez la fiche (mode Conception) pour les définir ou importer l'équipage natif.{{/if}}</p>
+    {{/each}}
+
+    {{#if passengers.show}}
+    <section class="swv-passengers" data-passengers>
+      <div class="swv-section-head">
+        <h2 class="swv-sec">Passagers</h2>
+        {{#if passengers.count}}<span class="swv-hint {{#if passengers.over}}is-alert{{/if}}">à bord : {{passengers.count}}{{#if passengers.over}} · surcharge !{{/if}}{{#if passengers.anonymous}} (dont {{passengers.anonymous}} anonymes){{/if}}</span>{{/if}}
+      </div>
+      <div class="swv-passenger-list">
+        {{#each passengers.list}}
+        <div class="swv-seat swv-passenger {{#if mine}}is-mine{{/if}}">
+          <img class="swv-token {{#if mine}}is-mine{{/if}}" src="{{img}}" alt="" data-uuid="{{uuid}}" title="Double-clic : ouvrir la fiche de {{name}}">
+          <span class="swv-who"><strong>{{name}}</strong>{{#if mine}}<br>vous{{/if}}</span>
+          {{#if group}}
+          {{#if ../isGM}}<label class="swv-passenger-count" title="Nombre de personnes">× <input type="number" min="1" step="1" data-passenger-count data-uuid="{{uuid}}" value="{{count}}"></label>
+          {{else}}{{#if many}}<span class="swv-hint">× {{count}}</span>{{/if}}{{/if}}
+          {{/if}}
+          {{#if statuses.length}}
+          <div class="swv-statuses">
+            {{#each statuses}}<span class="swv-st" title="{{label}}">{{#if img}}<img src="{{img}}" alt="">{{/if}}{{label}}</span>{{/each}}
+          </div>
+          {{/if}}
+          {{#if ../isGM}}<button type="button" class="swv-link" data-action="removePassenger" data-uuid="{{uuid}}">descendre</button>{{/if}}
+        </div>
+        {{/each}}
+        {{#if isGM}}<div class="swv-seat"><div class="swv-token is-empty">déposer</div><span class="swv-who">nouveau passager</span></div>{{/if}}
+      </div>
+    </section>
+    {{/if}}
+    {{/if}}
+
+    {{#if tabs.equipement}}
+    <div class="swv-section-head"><h2 class="swv-sec">Armement</h2></div>
+    {{#each equipment.weapons}}
+    <details class="swv-equip {{#if destroyed}}is-destroyed{{/if}}">
+      <summary>
+        <img src="{{img}}" alt="">
+        <strong>{{name}}</strong>
+        {{#if classe}}<span class="swv-classe is-small">Classe {{classe}}</span>{{/if}}
+        {{#if destroyed}}<span class="swv-chip is-alert">détruite</span>{{/if}}
+        <span class="swv-spacer"></span>
+        <span class="swv-hint">{{damage}} · PA {{ap}} · {{range}} · CdT {{rof}}{{#if ammo}} · munitions {{ammo}}{{/if}}</span>
+      </summary>
+      <div class="swv-equip-body">
+        {{#if tags.length}}<p>{{#each tags}}<span class="swv-chip">{{this}}</span> {{/each}}</p>{{/if}}
+        <p><span class="swv-lbl">Poste</span> {{#if postes}}{{postes}}{{else}}aucun{{/if}}</p>
+        {{#if notes}}<p><span class="swv-lbl">Notes</span> {{notes}}</p>{{/if}}
+        {{#if description}}<div class="swv-equip-desc">{{{description}}}</div>{{/if}}
+        <p>
+          <button type="button" class="swv-ui" data-action="openItem" data-item-id="{{id}}">Ouvrir la fiche</button>
+          {{#if canReload}}<button type="button" data-action="reloadWeapon" data-item-id="{{id}}">Recharger</button>{{/if}}
+        </p>
+      </div>
+    </details>
+    {{else}}
+    <p class="swv-empty">Aucune arme véhiculaire.</p>
+    {{/each}}
+
+    {{#if features.mods}}
+    <div class="swv-section-head"><h2 class="swv-sec">Modifications</h2></div>
+    {{#each equipment.mods}}
+    <details class="swv-equip">
+      <summary>
+        <img src="{{img}}" alt="">
+        <strong>{{name}}</strong>
+        {{#if charges}}<span class="swv-chip">charges {{charges}}</span>{{/if}}
+        <span class="swv-spacer"></span>
+        <span class="swv-hint">{{slots}} emplacement(s){{#if actions}} · {{actions}}{{/if}}</span>
+      </summary>
+      <div class="swv-equip-body">
+        <p><span class="swv-lbl">Poste</span> {{#if postes}}{{postes}}{{else}}aucun{{/if}}</p>
+        {{#if description}}<div class="swv-equip-desc">{{{description}}}</div>{{/if}}
+        <p><button type="button" class="swv-ui" data-action="openItem" data-item-id="{{id}}">Ouvrir la fiche</button></p>
+      </div>
+    </details>
+    {{else}}
+    <p class="swv-empty">Aucune modification.</p>
+    {{/each}}
+    {{/if}}
+    {{/if}}
+
+    {{#if tabs.journal}}
+    <div class="swv-section-head">
+      <h2 class="swv-sec">Journal</h2>
+      <span class="swv-spacer"></span>
+      {{#if isGM}}{{#if journal.length}}<button type="button" data-action="clearJournal">Vider le journal</button>{{/if}}{{/if}}
+    </div>
+    <ol class="swv-journal">
+      {{#each journal}}
+      <li><span class="swv-journal-date">{{date}}</span><span class="swv-journal-text">{{text}}</span>{{#if user}}<span class="swv-hint">{{user}}</span>{{/if}}</li>
+      {{else}}
+      <li class="swv-empty">Rien n'a encore été consigné.</li>
+      {{/each}}
+    </ol>
+    {{/if}}
+
+    {{#if tabs.cargaison}}
+    <div class="swv-section-head">
+      <h2 class="swv-sec">Cargaison</h2>
+      <span class="swv-hint {{#if cargoOver}}is-alert{{/if}}">charge {{cargoUsed}} / {{cargoMax}}</span>
+    </div>
+    <table class="swv-table">
+      <thead><tr><th>Objet</th><th>Qté</th><th>Poids unitaire</th></tr></thead>
+      <tbody>
+        {{#each cargo}}
+        <tr><td><a data-action="openItem" data-item-id="{{id}}">{{name}}</a></td><td>{{qty}}</td><td>{{weight}}</td></tr>
+        {{else}}
+        <tr><td colspan="3" class="swv-empty">Aucun objet. Déposez des objets sur la fiche pour les charger.</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{/if}}
+
+    {{#if tabs.conception}}
+    <div class="swv-section-head"><h2 class="swv-sec">Fiche technique</h2>
+      <span class="swv-hint">valeurs de base, avant les effets des Dégradations critiques</span></div>
+    <div class="swv-grid">
+      <label class="swv-field" style="flex-basis: 100%">Nom <input type="text" data-actor-name value="{{fullName}}"></label>
+      <label class="swv-field">Compétence de manœuvre
+        <select data-maneuver-skill>{{#each maneuverOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+      <label class="swv-field">Classe du véhicule <span class="swv-hint">({{classeSource}})</span>
+        <input type="text" data-classe-vehicle value="{{classeOverride}}" placeholder="{{#if classe}}{{classe}}{{else}}—{{/if}}">
+      </label>
+    </div>
+    <div class="swv-grid swv-tech">
+      <label class="swv-field" style="flex-basis: 100%">Type / classification <input type="text" data-tech="classification" value="{{tech.classification}}" placeholder="ex. Frégate, chasseur, char léger"></label>
+      <label class="swv-field">Taille <input type="number" min="-4" step="1" data-tech="size" value="{{tech.size}}"></label>
+      <div class="swv-field">
+        <label for="swv-scale">Échelle : <strong>{{tech.scaleName}}</strong> · modificateur {{#unless tech.scaleForced}}<span class="swv-hint">(d'après la Taille)</span>{{/unless}}</label>
+        {{#if tech.scaleForced}}
+        <input id="swv-scale" type="number" step="1" data-tech="scale" value="{{tech.scale}}">
+        {{else}}
+        <input id="swv-scale" type="number" value="{{tech.scaleAuto}}" readonly>
+        {{#if tech.scaleMismatch}}<span class="swv-hint is-alert">enregistrée : {{tech.scale}} (corrigée au prochain changement de Taille)</span>{{/if}}
+        {{/if}}
+        <label class="swv-hint"><input type="checkbox" data-scale-force {{#if tech.scaleForced}}checked{{/if}}> forcer</label>
+      </div>
+      <label class="swv-field">Maniabilité <input type="number" step="1" data-tech="handling" value="{{tech.handling}}">{{#if techFx.handling}}<span class="swv-fx">effets : {{techFx.handling.sources}} → <strong>{{techFx.handling.used}}</strong></span>{{/if}}</label>
+      <label class="swv-field">Vitesse max <input type="number" min="0" step="1" data-tech="topspeed.value" value="{{tech.speed}}">{{#if techFx.speed}}<span class="swv-fx">effets : {{techFx.speed.sources}} → <strong>{{techFx.speed.used}}</strong></span>{{/if}}</label>
+      <label class="swv-field">Unité <input type="text" data-tech="topspeed.unit" value="{{tech.speedUnit}}" placeholder="km/h, nœuds…"></label>
+      <label class="swv-field">Résistance de base (Armure comprise) <input type="number" min="0" step="1" data-tech="toughness.total" value="{{tech.toughness}}">{{#if techFx.toughness}}<span class="swv-fx">effets : {{techFx.toughness.sources}} → <strong>{{techFx.toughness.used}}</strong></span>{{/if}}</label>
+      <label class="swv-field">dont Armure de base <input type="number" min="0" step="1" data-tech="toughness.armor" value="{{tech.armor}}">{{#if techFx.armor}}<span class="swv-fx">effets : {{techFx.armor.sources}} → <strong>{{techFx.armor.used}}</strong></span>{{/if}}</label>
+      <div class="swv-field">
+        <label for="swv-wmax">Blessures max {{#unless tech.woundsForced}}<span class="swv-hint">(d'après la Taille)</span>{{/unless}}</label>
+        {{#if tech.woundsForced}}
+        <input id="swv-wmax" type="number" min="0" step="1" data-tech="wounds.max" value="{{tech.woundsMax}}">
+        {{#if techFx.woundsMax}}<span class="swv-fx">effets : {{techFx.woundsMax.sources}} → <strong>{{techFx.woundsMax.used}}</strong></span>{{/if}}
+        {{else}}
+        <input id="swv-wmax" type="number" value="{{tech.woundsAuto}}" readonly>
+        {{#if tech.woundsMismatch}}<span class="swv-hint is-alert">enregistrées : {{tech.woundsMax}} (corrigées au prochain changement de Taille)</span>{{/if}}
+        {{/if}}
+        <label class="swv-hint"><input type="checkbox" data-wounds-force {{#if tech.woundsForced}}checked{{/if}}> forcer</label>
+      </div>
+      <label class="swv-field">Coût <input type="number" min="0" step="1" data-tech="cost" value="{{tech.cost}}"></label>
+    </div>
+
+    <div class="swv-options">
+      <div class="swv-option">
+        <span class="swv-check">Équipage</span>
+        <label class="swv-field">Équipage requis <input type="number" min="0" step="1" data-sys-number="crew.required.max" value="{{crew.required}}"></label>
+        <span class="swv-hint">à bord : {{crew.total}} ({{crew.members}} aux postes, {{crew.support}} en soutien)</span>
+      </div>
+      <div class="swv-option">
+        <span class="swv-check">Passagers</span>
+        <label class="swv-field">Places <input type="number" min="0" step="1" data-sys-number="crew.optional.max" value="{{crew.passengersMax}}"></label>
+        <label class="swv-field">Anonymes <input type="number" min="0" step="1" data-passenger-anonymous value="{{crew.passengersAnonymous}}"></label>
+        <span class="swv-hint {{#if crew.passengersLoad.over}}is-alert{{/if}}">à bord : {{crew.passengersLoad.total}} ({{crew.passengersLoad.named}} nommés, {{crew.passengersLoad.anonymous}} anonymes){{#if crew.passengersLoad.over}} · surcharge !{{/if}}</span>
+      </div>
+      <div class="swv-option">
+        <label class="swv-check"><input type="checkbox" data-feature="cargo" {{#if features.cargo}}checked{{/if}}> Cargaison</label>
+        {{#if features.cargo}}
+        <label class="swv-field">Capacité max <input type="number" min="0" step="1" data-sys-number="cargo.max" value="{{cargoMax}}"></label>
+        <span class="swv-hint {{#if cargoOver}}is-alert{{/if}}">charge actuelle {{cargoUsed}}</span>
+        {{/if}}
+      </div>
+      <div class="swv-option">
+        <label class="swv-check"><input type="checkbox" data-feature="mods" {{#if features.mods}}checked{{/if}}> Mods</label>
+        {{#if features.mods}}
+        <label class="swv-field">Emplacements max <input type="number" min="0" step="1" data-sys-number="mods.max" value="{{modsMax}}"></label>
+        <span class="swv-hint {{#if modsOver}}is-alert{{/if}}">utilisés {{modsUsed}}</span>
+        {{/if}}
+      </div>
+      <div class="swv-option">
+        <label class="swv-check"><input type="checkbox" data-feature="energy" {{#if features.energy}}checked{{/if}}> Énergie</label>
+        {{#if features.energy}}
+        <label class="swv-field">Max <input type="number" min="0" step="1" data-sys-number="energy.max" value="{{energy.max}}"></label>
+        <label class="swv-field">Actuelle <input type="number" min="0" step="1" data-sys-number="energy.value" value="{{energy.value}}"></label>
+        {{/if}}
+      </div>
+    </div>
+
+    <div class="swv-section-head">
+      <h2 class="swv-sec">Postes</h2>
+      <span class="swv-spacer"></span>
+      {{#if hasNativeCrew}}<button type="button" data-action="importCrew">Importer l'équipage natif</button>{{/if}}
+      <button type="button" data-action="addPoste">+ Ajouter un poste</button>
+    </div>
+    {{#each editPostes}}
+    <div class="swv-edit-poste">
+      <div class="swv-grid">
+        <label class="swv-field">Libellé <input type="text" data-poste-id="{{id}}" data-poste-field="label" value="{{label}}"></label>
+        <label class="swv-field">Type
+          <select data-poste-id="{{id}}" data-poste-field="type">
+            {{#each typeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </label>
+        <label class="swv-field">Compétence (postes « Autre ») <input type="text" data-poste-id="{{id}}" data-poste-field="skill" value="{{skill}}" placeholder="ex. Electronics"></label>
+        <button type="button" class="swv-danger" data-action="deletePoste" data-poste-id="{{id}}">Supprimer</button>
+      </div>
+      <div class="swv-support-edit">
+        <div class="swv-section-head">
+          <span class="swv-lbl">Soutiens</span>
+          <span class="swv-spacer"></span>
+          <button type="button" data-action="addSupport" data-poste-id="{{id}}">+ Ajouter un soutien</button>
+        </div>
+        {{#each supports}}
+        <div class="swv-grid swv-support-item" data-poste-id="{{../id}}" data-support-id="{{id}}">
+          <div class="swv-support-actor">
+            {{#if actor}}
+            <img src="{{actorImg}}" alt=""><span>{{actorName}}</span>
+            <button type="button" class="swv-link" data-action="clearSupportActor" data-poste-id="{{../id}}" data-support-id="{{id}}">retirer</button>
+            {{else}}
+            <span class="swv-support-drop">déposer un acteur (facultatif)</span>
+            {{/if}}
+          </div>
+          <label class="swv-field">Nom <input type="text" data-poste-id="{{../id}}" data-support-id="{{id}}" data-support-field="label" value="{{label}}" placeholder="ex. Servants"></label>
+          <label class="swv-field">Effectif <input type="number" min="0" step="1" data-poste-id="{{../id}}" data-support-id="{{id}}" data-support-field="count" value="{{count}}"></label>
+          <label class="swv-field">Dé (sans acteur)
+            <select data-poste-id="{{../id}}" data-support-id="{{id}}" data-support-field="die">{{#each dieOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>d{{value}}</option>{{/each}}</select>
+          </label>
+          <label class="swv-field">Modificateur <input type="number" step="1" data-poste-id="{{../id}}" data-support-id="{{id}}" data-support-field="mod" value="{{mod}}"></label>
+          {{#if skillOptions}}
+          <label class="swv-field">Compétence par défaut
+            <select data-poste-id="{{../id}}" data-support-id="{{id}}" data-support-field="skill">{{#each skillOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+          </label>
+          {{else}}
+          <label class="swv-field">Compétence <input type="text" data-poste-id="{{../id}}" data-support-id="{{id}}" data-support-field="skill" value="{{skill}}" placeholder="par défaut : {{skillPlaceholder}}"></label>
+          {{/if}}
+          <button type="button" class="swv-danger" data-action="deleteSupport" data-poste-id="{{../id}}" data-support-id="{{id}}">Supprimer</button>
+        </div>
+        {{else}}
+        <p class="swv-empty">Aucun soutien.</p>
+        {{/each}}
+      </div>
+      <div class="swv-checks">
+        <span class="swv-lbl">Armes</span>
+        {{#each weaponOptions}}<label><input type="checkbox" data-poste-id="{{../id}}" data-poste-field="weapons" value="{{id}}" {{#if checked}}checked{{/if}}> {{name}}</label>{{/each}}
+      </div>
+      <div class="swv-checks">
+        <span class="swv-lbl">Mods</span>
+        {{#each modOptions}}<label><input type="checkbox" data-poste-id="{{../id}}" data-poste-field="mods" value="{{id}}" {{#if checked}}checked{{/if}}> {{name}}</label>{{/each}}
+      </div>
+    </div>
+    {{else}}
+    <p class="swv-empty">Aucun poste.</p>
+    {{/each}}
+
+    <div class="swv-section-head"><h2 class="swv-sec">Armement</h2></div>
+    <table class="swv-table">
+      <thead><tr><th>Arme</th><th>Valeur</th><th>Classe calculée</th><th>Classe forcée</th><th>Fixe</th><th>Énergie</th><th>Ogive</th></tr></thead>
+      <tbody>
+        {{#each weapons}}
+        <tr><td><a data-action="openItem" data-item-id="{{id}}">{{name}}</a></td><td>{{value}}</td><td>{{computed}}</td>
+          <td><input type="text" data-classe-item="{{id}}" value="{{override}}" placeholder="—" size="4"></td>
+          <td><input type="checkbox" data-fixed-item="{{id}}" {{#if fixed}}checked{{/if}} aria-label="Arme fixe : {{name}}"></td>
+          <td><input type="checkbox" data-energy-item="{{id}}" {{#if energy}}checked{{/if}} aria-label="Arme à énergie : {{name}}"></td>
+          <td><select data-warhead-item="{{id}}">{{#each warheadOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+
+    {{#if features.mods}}
+    <div class="swv-section-head"><h2 class="swv-sec">Modifications</h2></div>
+    <table class="swv-table">
+      <thead><tr><th>Mod</th><th>Emplacements</th><th>Qté</th><th>Total</th><th>Action</th></tr></thead>
+      <tbody>
+        {{#each mods}}
+        <tr><td><a data-action="openItem" data-item-id="{{id}}">{{name}}</a></td><td>{{slots}}</td><td>{{qty}}</td><td>{{total}}</td><td>{{#if hasAction}}oui{{else}}—{{/if}}</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{/if}}
+    {{/if}}
+
+  </div>
+  <footer class="swv-foot">swade-vehicle v{{version}} · version de test</footer>
+</div>

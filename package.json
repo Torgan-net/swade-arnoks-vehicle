@@ -1,0 +1,10 @@
+{
+  "name": "swade-arnoks-vehicule",
+  "private": true,
+  "type": "module",
+  "description": "Outils de développement du module Foundry VTT swade-arnoks-vehicule (tests uniquement, pas de build).",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "check": "node tests/tools/check.mjs"
+  }
+}
